@@ -263,11 +263,10 @@ private fun MangaScreenSmallImpl(
 ) {
     val chapterListState = rememberLazyListState()
 
-    val (chapters, listItem, isAnySelected) = remember(state) {
-        Triple(
-            first = state.processedChapters,
-            second = state.chapterListItems,
-            third = state.isAnySelected,
+    val (listItem, isAnySelected) = remember(state) {
+        Pair(
+            first = state.chapterListItems,
+            second = state.isAnySelected,
         )
     }
 
@@ -420,7 +419,7 @@ private fun MangaScreenSmallImpl(
                     ) {
                         ChapterHeader(
                             enabled = !isAnySelected,
-                            chapterCount = chapters.size,
+                            chapterCount = state.chapterCount,
                             missingChapterCount = state.missingChapterCount,
                             onClick = onFilterClicked,
                         )
@@ -497,11 +496,10 @@ fun MangaScreenLargeImpl(
     val layoutDirection = LocalLayoutDirection.current
     val density = LocalDensity.current
 
-    val (chapters, listItem, isAnySelected) = remember(state) {
-        Triple(
-            first = state.processedChapters,
-            second = state.chapterListItems,
-            third = state.isAnySelected,
+    val (listItem, isAnySelected) = remember(state) {
+        Pair(
+            first = state.chapterListItems,
+            second = state.isAnySelected,
         )
     }
 
@@ -646,7 +644,7 @@ fun MangaScreenLargeImpl(
                             ) {
                                 ChapterHeader(
                                     enabled = !isAnySelected,
-                                    chapterCount = chapters.size,
+                                    chapterCount = state.chapterCount,
                                     missingChapterCount = state.missingChapterCount,
                                     onClick = onFilterButtonClicked,
                                 )

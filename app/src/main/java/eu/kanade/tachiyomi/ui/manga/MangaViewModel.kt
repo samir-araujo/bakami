@@ -51,6 +51,7 @@ import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.getNameForMangaInfo
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
+import eu.kanade.tachiyomi.util.chapter.countWholeChapters
 import eu.kanade.tachiyomi.util.chapter.getNextUnread
 import eu.kanade.tachiyomi.util.removeCovers
 import eu.kanade.tachiyomi.util.system.toast
@@ -1140,6 +1141,10 @@ class MangaViewModel(
 
             val hasReadChapters by lazy {
                 chapters.fastAny { it.chapter.read }
+            }
+
+            val chapterCount by lazy {
+                processedChapters.fastMap { it.chapter }.countWholeChapters()
             }
 
             val missingChapterCount by lazy {

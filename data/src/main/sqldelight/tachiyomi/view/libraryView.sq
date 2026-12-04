@@ -28,8 +28,9 @@ FROM manga M
 LEFT JOIN (
     SELECT
         chapter.manga_id,
-        count(*) AS total,
-        sum(user_read) AS readCount,
+        -- A chapter can come from several scanlators or in parts, like 12 and 12.5, and is counted once
+        count(DISTINCT CASE WHEN remote_chapter_number >= 0 THEN CAST(remote_chapter_number AS INTEGER) ELSE -1 - chapter.id END) AS total,
+        count(DISTINCT CASE WHEN user_read THEN CASE WHEN remote_chapter_number >= 0 THEN CAST(remote_chapter_number AS INTEGER) ELSE -1 - chapter.id END END) AS readCount,
         max(chapter.remote_date_upload) AS latestUpload,
         max(chapter.state_date_fetch) AS fetchedAt,
         sum(chapter.user_bookmark) AS bookmarkCount

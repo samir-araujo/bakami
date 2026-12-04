@@ -38,4 +38,9 @@ class ChapterRemoveDuplicatesTest {
             "5.0 Vortex",
         )
     }
+
+    @Test
+    fun `counts parts and copies of a chapter once`() {
+        chapters.countWholeChapters() shouldBe 5
+    }
 }

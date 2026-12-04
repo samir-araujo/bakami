@@ -9,6 +9,8 @@ import kotlin.math.floor
  */
 private fun Chapter.wholeNumber(): Any = if (isRecognizedNumber) floor(chapterNumber) else id
 
+fun List<Chapter>.countWholeChapters(): Int = distinctBy { it.wholeNumber() }.size
+
 /**
  * Returns the chapters of [currentChapter]'s scanlator, with each chapter it lacks taken from another
  * scanlator, so reading moves on to whoever has the next chapter. Expects the list sorted ascending.
