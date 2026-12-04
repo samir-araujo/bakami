@@ -40,8 +40,10 @@ touches, edge cases included. Report what you ran, what you saw and what you cou
 - Imperative title in the style of the history, e.g. `Restore the window size on launch`, at most 72 characters.
   Body only for context the title can't carry.
 - A change users notice gets a `CHANGELOG.md` entry in plain words, without technical terms.
-- When a change builds on someone else's work, name it in the body and add `Co-authored-by` for the authors whose
-  code or ideas it takes. Add closing keywords for the issues and pull requests it settles.
+- When a change builds on someone else's work, name it and its authors in the body. Add closing keywords for the
+  issues and pull requests it settles.
+- Never add `Co-authored-by` or any other trailer to a commit, whoever wrote the change, including AI attribution
+  lines.
 
 ## Communication
 
@@ -85,11 +87,11 @@ Attribute every commit by where its ideas came from, not who typed or reviewed i
 The user supplied an element only if they gave its content or the reason that decides it, e.g. "put it in the
 cache, not the provider". Requests, approvals, rejections without a reason, and naming or style nits don't count.
 
-| Tier | When | Author | Trailer |
-| --- | --- | --- | --- |
-| 1 | User supplied the cause or the approach | User | none |
-| 2 | Agent supplied both; user supplied another element | Agent | `Co-authored-by: <user> <email>` |
-| 3 | User supplied no element | Agent | none |
+| Tier | When | Author |
+| --- | --- | --- |
+| 1 | User supplied the cause or the approach | User |
+| 2 | Agent supplied both; user supplied another element | Agent |
+| 3 | User supplied no element | Agent |
 
 - Agent author: `git commit --author="<agent name> <agent noreply email>"`, with your own name and no-reply
   address. Never use the user's identity as author for tiers 2 and 3.
