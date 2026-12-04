@@ -239,6 +239,22 @@ class MangaBakaApi(
         }
     }
 
+    suspend fun getTrending(page: Int): List<MangaBakaItem> {
+        return withContext(Dispatchers.IO) {
+            val url = "$API_BASE_URL/v1/series/search".toUri().buildUpon()
+                .appendQueryParameter("sort_by", "trending_7d")
+                .appendQueryParameter("type_not", "novel")
+                .appendQueryParameter("page", page.toString())
+                .build()
+            with(json) {
+                client.newCall(GET(url.toString()))
+                    .awaitSuccess()
+                    .parseAs<MangaBakaSearchResult>()
+                    .data
+            }
+        }
+    }
+
     fun parseSearchItem(item: MangaBakaItem): TrackSearch {
         return TrackSearch.create(trackerId).apply {
             remote_id = item.id

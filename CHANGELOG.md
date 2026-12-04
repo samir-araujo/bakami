@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Add a Discover tab to the library that shows popular series from a source of your choice, or what's trending on MangaBaka when you're connected
 - Import your MangaBaka list into the library with its status and reading progress (Settings → Tracking → Import MangaBaka library)
 - Link new library entries to MangaBaka automatically when the title matches, and mark chapters read up to your MangaBaka progress
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))

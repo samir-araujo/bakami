@@ -43,6 +43,11 @@ class SourcePreferences(
         -1,
     )
 
+    val discoverSource: Preference<Long> = preferenceStore.getLong(
+        Preference.appStateKey("discover_source"),
+        -1,
+    )
+
     val enabledContentWarnings: Preference<Set<ContentWarning>> = preferenceStore.getEnumSet(
         "enabled_content_warnings",
         setOf(ContentWarning.SAFE, ContentWarning.MIXED, ContentWarning.NSFW),

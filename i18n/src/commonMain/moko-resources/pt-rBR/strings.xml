@@ -9,6 +9,7 @@
     <string name="label_settings">Configurações</string>
     <string name="label_download_queue">Fila de downloads</string>
     <string name="label_library">Biblioteca</string>
+    <string name="label_discover">Descobrir</string>
     <string name="label_recent_manga">Histórico</string>
     <string name="label_recent_updates">Atualizações</string>
     <string name="label_backup">Backup e restauração</string>
@@ -212,6 +213,7 @@
     <string name="information_no_recent">Sem atualizações recentes</string>
     <string name="information_no_recent_manga">Nada lido recentemente</string>
     <string name="information_empty_library">A sua biblioteca está vazia</string>
+    <string name="information_empty_discover">Ative uma fonte ou conecte o MangaBaka para descobrir novas séries</string>
     <string name="download_notifier_downloader_title">Gerenciador de downloads</string>
     <string name="download_notifier_title_error">Erro</string>
     <string name="download_notifier_unknown_error">Não foi possível realizar o download do capítulo devido a um erro inesperado</string>
