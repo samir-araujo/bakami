@@ -1,0 +1,41 @@
+package eu.kanade.tachiyomi.util.chapter
+
+import io.kotest.matchers.shouldBe
+import org.junit.jupiter.api.Test
+import tachiyomi.domain.chapter.model.Chapter
+
+class ChapterRemoveDuplicatesTest {
+
+    private var nextId = 0L
+
+    private fun chapter(number: Double, scanlator: String) =
+        Chapter.create().copy(id = nextId++, chapterNumber = number, scanlator = scanlator)
+
+    private fun List<Chapter>.labels() = map { "${it.chapterNumber} ${it.scanlator}" }
+
+    private val chapters = listOf(
+        chapter(1.0, "Vortex"),
+        chapter(1.1, "QI"),
+        chapter(1.2, "QI"),
+        chapter(2.0, "Vortex"),
+        chapter(2.0, "QI"),
+        chapter(3.0, "Vortex"),
+        chapter(4.0, "Vortex"),
+        chapter(4.0, "QI"),
+        chapter(5.0, "Vortex"),
+    )
+
+    @Test
+    fun `keeps the reading scanlator and falls back to others where it lacks a chapter`() {
+        val current = chapters.first { it.chapterNumber == 2.0 && it.scanlator == "QI" }
+
+        chapters.removeDuplicates(current).labels() shouldBe listOf(
+            "1.1 QI",
+            "1.2 QI",
+            "2.0 QI",
+            "3.0 Vortex",
+            "4.0 QI",
+            "5.0 Vortex",
+        )
+    }
+}

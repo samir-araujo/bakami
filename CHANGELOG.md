@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Changed
+- The reader stays with the group you're reading when moving between chapters, and moves to another group only when yours doesn't have the next chapter
 
 ## [v1.0.0] - 2026-12-04
 ### Added

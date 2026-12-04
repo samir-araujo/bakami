@@ -1,15 +1,36 @@
 package eu.kanade.tachiyomi.util.chapter
 
 import tachiyomi.domain.chapter.model.Chapter
+import kotlin.math.floor
 
 /**
- * Returns a copy of the list with duplicate chapters removed
+ * Chapters sharing a whole number, like 12, 12.1 and 12.5, count as one chapter: the same chapter from
+ * different scanlators, or one split into parts.
+ */
+private fun Chapter.wholeNumber(): Any = if (isRecognizedNumber) floor(chapterNumber) else id
+
+/**
+ * Returns the chapters of [currentChapter]'s scanlator, with each chapter it lacks taken from another
+ * scanlator, so reading moves on to whoever has the next chapter. Expects the list sorted ascending.
  */
 fun List<Chapter>.removeDuplicates(currentChapter: Chapter): List<Chapter> {
-    return groupBy { it.chapterNumber }
-        .map { (_, chapters) ->
-            chapters.find { it.id == currentChapter.id }
-                ?: chapters.find { it.scanlator == currentChapter.scanlator }
-                ?: chapters.first()
-        }
+    val groups = groupBy { it.wholeNumber() }.values.toList()
+    val currentIndex = groups.indexOfFirst { group -> group.any { it.id == currentChapter.id } }
+    val splitAt = currentIndex.coerceAtLeast(0)
+    val chosen = currentChapter.scanlator
+
+    val earlier = groups.subList(0, splitAt).asReversed().keepOneScanlator(chosen).asReversed()
+    val fromCurrent = groups.subList(splitAt, groups.size).keepOneScanlator(chosen)
+    return (earlier + fromCurrent).flatten()
+}
+
+/** Walking away from the current chapter, stays on the last fallback scanlator until [chosen] has chapters again. */
+private fun List<List<Chapter>>.keepOneScanlator(chosen: String?): List<List<Chapter>> {
+    var fallback = chosen
+    return map { group ->
+        val scanlator = listOf(chosen, fallback).firstOrNull { candidate -> group.any { it.scanlator == candidate } }
+            ?: group.first().scanlator
+        fallback = scanlator
+        group.filter { it.scanlator == scanlator }
+    }
 }
