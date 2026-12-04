@@ -15,6 +15,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - The reader stays with the group you're reading when moving between chapters, and moves to another group only when yours doesn't have the next chapter
 - Count each chapter once in the chapter list and on library covers, however many groups or parts it comes in
 - Pick the group to read from above the chapter list; chapters it doesn't have come from another group
+- With MangaBaka in Discover, show your personal recommendations, the same as on the MangaBaka site, instead of what's trending
 
 ## [v1.0.0] - 2026-12-04
 ### Added

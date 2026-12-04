@@ -12,6 +12,8 @@ import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaLibraryResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaListEntry
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaListResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaOAuth
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaRecommendation
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaRecommendationResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaSearchResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaUserProfile
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaUserProfileResponse
@@ -239,18 +241,22 @@ class MangaBakaApi(
         }
     }
 
-    suspend fun getTrending(page: Int): List<MangaBakaItem> {
+    suspend fun getRecommendations(page: Int): List<MangaBakaRecommendation> {
         return withContext(Dispatchers.IO) {
-            val url = "$API_BASE_URL/v1/series/search".toUri().buildUpon()
-                .appendQueryParameter("sort_by", "trending_7d")
-                .appendQueryParameter("type_not", "novel")
+            // Same filters and page size as mangabaka.org/my/recommendations, novels included: the server re-ranks
+            // with every filter, so any difference reorders the whole list
+            val url = "$API_BASE_URL/v1/my/series/recommendations".toUri().buildUpon()
+                .appendQueryParameter("content_rating", "safe")
+                .appendQueryParameter("content_rating", "suggestive")
+                .appendQueryParameter("sort_by", "relevance_desc")
+                .appendQueryParameter("limit", RECOMMENDATIONS_PAGE_SIZE.toString())
                 .appendQueryParameter("page", page.toString())
                 .build()
             with(json) {
-                client.newCall(GET(url.toString()))
+                authClient.newCall(GET(url.toString()))
                     .awaitSuccess()
-                    .parseAs<MangaBakaSearchResult>()
-                    .data
+                    .parseAs<MangaBakaRecommendationResult>()
+                    .results
             }
         }
     }
@@ -366,6 +372,7 @@ class MangaBakaApi(
 
         private const val LIBRARY_PAGE_SIZE = 100
         private const val LIBRARY_MAX_PAGES = 120
+        private const val RECOMMENDATIONS_PAGE_SIZE = 24
 
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private const val RATE_LIMIT_RETRIES = 3

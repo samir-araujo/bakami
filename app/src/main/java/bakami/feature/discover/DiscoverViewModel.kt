@@ -127,7 +127,7 @@ class DiscoverViewModel(
     }
 
     private fun mangaBakaPager(): Flow<PagingData<StateFlow<Manga>>> {
-        return Pager(PagingConfig(pageSize = 12)) { MangaBakaTrendingPagingSource(mangaBaka) }
+        return Pager(PagingConfig(pageSize = 24)) { MangaBakaRecommendationsPagingSource(mangaBaka) }
             .flow
             .map { pagingData -> pagingData.map<Manga, StateFlow<Manga>> { MutableStateFlow(it) } }
             .cachedIn(viewModelScope)
@@ -152,8 +152,8 @@ class DiscoverViewModel(
     }
 }
 
-/** Series trending on MangaBaka, as [Manga] that exist only for display: they have no source or library entry. */
-private class MangaBakaTrendingPagingSource(
+/** MangaBaka's recommendations for the user, as [Manga] that exist only for display: they have no source or library entry. */
+private class MangaBakaRecommendationsPagingSource(
     private val mangaBaka: MangaBaka,
 ) : PagingSource<Int, Manga>() {
 
@@ -162,13 +162,12 @@ private class MangaBakaTrendingPagingSource(
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Manga> {
         val page = params.key ?: 1
         return try {
-            val items = mangaBaka.getTrending(page)
+            val items = mangaBaka.getRecommendations(page)
             val mangas = items.map { item ->
                 Manga.create().copy(
                     url = item.id.toString(),
                     title = item.chooseBestTitle(),
                     thumbnailUrl = item.cover.x250.x1,
-                    description = item.description,
                     initialized = true,
                 )
             }

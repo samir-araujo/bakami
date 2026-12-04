@@ -32,6 +32,21 @@ data class MangaBakaItem(
 }
 
 @Serializable
+data class MangaBakaRecommendationResult(
+    val results: List<MangaBakaRecommendation>,
+)
+
+@Serializable
+data class MangaBakaRecommendation(
+    val id: Long,
+    @SerialName("cover_image")
+    val cover: MangaBakaCover,
+    val titles: List<MangaBakaItemTitle>?,
+) {
+    fun chooseBestTitle(): String = chooseBestTitle(id, titles)
+}
+
+@Serializable
 data class MangaBakaCover(
     val x250: MangaBakaScaledCover,
 )
