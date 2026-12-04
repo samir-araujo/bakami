@@ -31,8 +31,10 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import okhttp3.FormBody
 import okhttp3.Headers.Companion.headersOf
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import java.math.RoundingMode
 import java.security.SecureRandom
 import java.util.Base64
@@ -58,7 +60,9 @@ class MangaBakaApi(
             )
             .build()
             .let(it::proceed)
-    }.build()
+    }
+        .addInterceptor(::retryWhenRateLimited)
+        .build()
 
     private val authClient = client.newBuilder().addInterceptor(interceptor).build()
 
@@ -265,6 +269,20 @@ class MangaBakaApi(
 
     fun verifyOAuthState(state: String): Boolean = state == oauthStateParam
 
+    private fun retryWhenRateLimited(chain: Interceptor.Chain): Response {
+        var response = chain.proceed(chain.request())
+        repeat(RATE_LIMIT_RETRIES) {
+            if (response.code != HTTP_TOO_MANY_REQUESTS) return response
+            // The header comes from the server: a negative wait would crash the call, a huge one would hang it
+            val waitSeconds = response.header("Retry-After")?.toLongOrNull()?.coerceIn(1, MAX_RETRY_AFTER_SECONDS)
+                ?: DEFAULT_RETRY_AFTER_SECONDS
+            response.close()
+            Thread.sleep(waitSeconds * 1000)
+            response = chain.proceed(chain.request())
+        }
+        return response
+    }
+
     private fun parseIsoDateAsLocalStartOfDay(isoDate: String?): Long? {
         // The v1 API returns full ISO 8601 strings with a midnight-UTC-truncated time component, regardless of the
         // actual time of the change made.
@@ -287,6 +305,11 @@ class MangaBakaApi(
         private const val REDIRECT_URI = "mihon://mangabaka-auth"
 
         private const val APP_JSON = "application/json"
+
+        private const val HTTP_TOO_MANY_REQUESTS = 429
+        private const val RATE_LIMIT_RETRIES = 3
+        private const val DEFAULT_RETRY_AFTER_SECONDS = 10L
+        private const val MAX_RETRY_AFTER_SECONDS = 60L
 
         private var codeVerifier: String = ""
         private var oauthStateParam: String = ""
