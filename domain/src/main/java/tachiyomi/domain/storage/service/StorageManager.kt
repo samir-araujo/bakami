@@ -2,6 +2,7 @@ package tachiyomi.domain.storage.service
 
 import android.content.Context
 import androidx.core.net.toUri
+import bakami.core.metro.AppCoroutineScope
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -16,7 +17,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.shareIn
-import mihon.core.metro.AppCoroutineScope
 import java.util.concurrent.ConcurrentHashMap
 
 @Inject

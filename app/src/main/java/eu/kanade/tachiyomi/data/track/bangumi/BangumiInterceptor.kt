@@ -30,7 +30,7 @@ class BangumiInterceptor(
         return originalRequest.newBuilder()
             .header(
                 "User-Agent",
-                "antsylich/Mihon/v${BuildConfig.VERSION_NAME} (Android) (http://github.com/mihonapp/mihon)",
+                "samir-araujo/Bakami/v${BuildConfig.VERSION_NAME} (Android) (http://github.com/samir-araujo/bakami)",
             )
             .addHeader("Authorization", "Bearer ${currAuth.accessToken}")
             .build()

@@ -31,7 +31,7 @@ interface SManga : Serializable {
      * Extra metadata associated with the manga.
      *
      * The JSON object is not visible to users and intended for internal or source-specific
-     * purposes. Apps may define their own namespaced keys (e.g., `"mihon.*"`) for sources to populate.
+     * purposes. Apps may define their own namespaced keys (e.g., `"bakami.*"`) for sources to populate.
      *
      * This allows apps to attach and ask for custom information without affecting the visible
      * manga data.

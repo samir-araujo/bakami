@@ -20,6 +20,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import bakami.app.di.appGraph
+import bakami.core.navigation.LocalBackButtonVisibility
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.NewUpdateRoute
+import bakami.core.navigation.OpenSourceLicensesRoute
+import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.Public
+import bakami.icons.simpleicons.Discord
+import bakami.icons.simpleicons.Github
+import bakami.icons.simpleicons.SimpleIcons
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.LogoHeader
@@ -39,19 +49,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
-import mihon.app.di.appGraph
-import mihon.core.navigation.LocalBackButtonVisibility
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.NewUpdateRoute
-import mihon.core.navigation.OpenSourceLicensesRoute
-import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.rounded.Public
-import mihon.icons.simpleicons.Discord
-import mihon.icons.simpleicons.Facebook
-import mihon.icons.simpleicons.Github
-import mihon.icons.simpleicons.Reddit
-import mihon.icons.simpleicons.SimpleIcons
-import mihon.icons.simpleicons.X
 import tachiyomi.core.common.Constants
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.release.interactor.GetApplicationRelease
@@ -182,7 +179,7 @@ fun AboutScreen() {
                     LinkIcon(
                         label = stringResource(MR.strings.website),
                         icon = MaterialSymbols.Rounded.Public,
-                        url = "https://mihon.app",
+                        url = "https://github.com/samir-araujo/bakami",
                     )
                     LinkIcon(
                         label = "Discord",
@@ -190,24 +187,9 @@ fun AboutScreen() {
                         url = Constants.URL_DISCORD,
                     )
                     LinkIcon(
-                        label = "X",
-                        icon = SimpleIcons.X,
-                        url = "https://x.com/mihonapp",
-                    )
-                    LinkIcon(
-                        label = "Facebook",
-                        icon = SimpleIcons.Facebook,
-                        url = "https://facebook.com/mihonapp",
-                    )
-                    LinkIcon(
-                        label = "Reddit",
-                        icon = SimpleIcons.Reddit,
-                        url = "https://www.reddit.com/r/mihonapp",
-                    )
-                    LinkIcon(
                         label = "GitHub",
                         icon = SimpleIcons.Github,
-                        url = "https://github.com/mihonapp",
+                        url = "https://github.com/samir-araujo",
                     )
                 }
             }

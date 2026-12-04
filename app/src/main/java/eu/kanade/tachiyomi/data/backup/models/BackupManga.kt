@@ -1,11 +1,11 @@
 package eu.kanade.tachiyomi.data.backup.models
 
+import bakami.core.common.extensions.JsonObjectEmptyBytes
+import bakami.core.common.extensions.toInstantOrNull
+import bakami.core.common.extensions.toJsonObject
 import eu.kanade.tachiyomi.source.model.UpdateStrategy
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
-import mihon.core.common.extensions.JsonObjectEmptyBytes
-import mihon.core.common.extensions.toInstantOrNull
-import mihon.core.common.extensions.toJsonObject
 import tachiyomi.domain.manga.model.Manga
 import kotlin.time.Instant
 
@@ -42,7 +42,7 @@ class BackupManga(
     @ProtoNumber(105) var updateStrategy: UpdateStrategy = UpdateStrategy.ALWAYS_UPDATE,
     // @ProtoNumber(106) var lastModifiedAt: Long, artifact of the abandoned sync attempt
     @ProtoNumber(107) var favoriteModifiedAt: Long? = null,
-    // Mihon values start here
+    // Bakami values start here
     @ProtoNumber(108) var excludedScanlators: List<String> = emptyList(),
     // @ProtoNumber(109) var version: Long, artifact of the abandoned sync attempt
     @ProtoNumber(110) var notes: String = "",

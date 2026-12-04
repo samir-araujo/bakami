@@ -19,6 +19,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.core.net.toUri
+import bakami.app.di.appGraph
+import bakami.core.navigation.ClearDatabaseRoute
+import bakami.core.navigation.DebugInfoRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.OnboardingRoute
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.tachiyomi.data.library.MetadataUpdateWorker
@@ -47,11 +52,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import logcat.LogPriority
-import mihon.app.di.appGraph
-import mihon.core.navigation.ClearDatabaseRoute
-import mihon.core.navigation.DebugInfoRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.OnboardingRoute
 import okhttp3.Headers
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.library.service.LibraryPreferences

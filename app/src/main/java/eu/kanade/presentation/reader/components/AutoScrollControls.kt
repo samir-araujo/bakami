@@ -12,12 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.Add
+import bakami.icons.materialsymbols.rounded.Remove
+import bakami.icons.materialsymbols.roundedfilled.PlayArrow
+import bakami.presentation.core.util.isTabletUi
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
-import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.rounded.Add
-import mihon.icons.materialsymbols.rounded.Remove
-import mihon.icons.materialsymbols.roundedfilled.PlayArrow
-import mihon.presentation.core.util.isTabletUi
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 

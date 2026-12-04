@@ -14,6 +14,13 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.preference.PreferenceManager
+import bakami.app.di.AppGraph
+import bakami.app.di.injekt.MetroInjektRegistrar
+import bakami.core.metro.AppCoroutineScope
+import bakami.core.metro.GraphProvider
+import bakami.core.migration.Migration
+import bakami.core.migration.Migrator
+import bakami.telemetry.TelemetryConfig
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.memory.MemoryCache
@@ -57,13 +64,6 @@ import kotlinx.coroutines.flow.onEach
 import logcat.AndroidLogcatLogger
 import logcat.LogPriority
 import logcat.LogcatLogger
-import mihon.app.di.AppGraph
-import mihon.app.di.injekt.MetroInjektRegistrar
-import mihon.core.metro.AppCoroutineScope
-import mihon.core.metro.GraphProvider
-import mihon.core.migration.Migration
-import mihon.core.migration.Migrator
-import mihon.telemetry.TelemetryConfig
 import org.conscrypt.Conscrypt
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.preference.Preference
@@ -76,7 +76,7 @@ import uy.kohesive.injekt.Injekt
 import uy.kohesive.injekt.api.InjektScope
 import java.security.Security
 import kotlin.concurrent.thread
-import mihon.icons.materialsymbols.R as MaterialSymbolsR
+import bakami.icons.materialsymbols.R as MaterialSymbolsR
 
 class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factory, GraphProvider<AppGraph> {
 

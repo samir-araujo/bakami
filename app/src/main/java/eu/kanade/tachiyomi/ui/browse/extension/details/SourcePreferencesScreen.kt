@@ -45,6 +45,8 @@ import androidx.preference.PreferenceScreen
 import androidx.preference.TwoStatePreference
 import androidx.preference.getOnBindEditTextListener
 import androidx.preference.setOnStateChangeListener
+import bakami.app.di.appGraph
+import bakami.core.navigation.LocalNavigator
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.widget.CheckboxPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.ListPreferenceDialog
@@ -61,8 +63,6 @@ import eu.kanade.tachiyomi.source.sourcePreferences
 import eu.kanade.tachiyomi.util.view.setIncognito
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import mihon.app.di.appGraph
-import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
 import tachiyomi.presentation.core.components.material.Scaffold

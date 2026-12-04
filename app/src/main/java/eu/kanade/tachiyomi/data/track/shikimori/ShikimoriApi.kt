@@ -2,6 +2,10 @@ package eu.kanade.tachiyomi.data.track.shikimori
 
 import android.net.Uri
 import androidx.core.net.toUri
+import bakami.graphql.shikimori.ShikimoriGetCurrentUserQuery
+import bakami.graphql.shikimori.ShikimoriGetLibMangaQuery
+import bakami.graphql.shikimori.ShikimoriGetMangaDetailsQuery
+import bakami.graphql.shikimori.ShikimoriSearchMangaQuery
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.network.okHttpClient
 import eu.kanade.tachiyomi.data.database.models.Track
@@ -22,10 +26,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
-import mihon.graphql.shikimori.ShikimoriGetCurrentUserQuery
-import mihon.graphql.shikimori.ShikimoriGetLibMangaQuery
-import mihon.graphql.shikimori.ShikimoriGetMangaDetailsQuery
-import mihon.graphql.shikimori.ShikimoriSearchMangaQuery
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody

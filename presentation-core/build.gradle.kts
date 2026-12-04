@@ -1,8 +1,8 @@
 plugins {
-    alias(mihonx.plugins.android.library)
-    alias(mihonx.plugins.compose)
+    alias(bakamix.plugins.android.library)
+    alias(bakamix.plugins.compose)
 
-    alias(mihonx.plugins.spotless)
+    alias(bakamix.plugins.spotless)
 }
 
 android {

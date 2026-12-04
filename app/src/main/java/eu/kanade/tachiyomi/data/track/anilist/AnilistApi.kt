@@ -2,6 +2,14 @@ package eu.kanade.tachiyomi.data.track.anilist
 
 import android.net.Uri
 import androidx.core.net.toUri
+import bakami.graphql.anilist.AniListAddMangaMutation
+import bakami.graphql.anilist.AniListDeleteMangaMutation
+import bakami.graphql.anilist.AniListGetCurrentUserQuery
+import bakami.graphql.anilist.AniListGetLibMangaQuery
+import bakami.graphql.anilist.AniListGetMangaDetailsQuery
+import bakami.graphql.anilist.AniListSearchMangaQuery
+import bakami.graphql.anilist.AniListUpdateMangaMutation
+import bakami.graphql.anilist.type.FuzzyDateInput
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.Optional
 import com.apollographql.apollo.network.okHttpClient
@@ -14,14 +22,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
-import mihon.graphql.anilist.AniListAddMangaMutation
-import mihon.graphql.anilist.AniListDeleteMangaMutation
-import mihon.graphql.anilist.AniListGetCurrentUserQuery
-import mihon.graphql.anilist.AniListGetLibMangaQuery
-import mihon.graphql.anilist.AniListGetMangaDetailsQuery
-import mihon.graphql.anilist.AniListSearchMangaQuery
-import mihon.graphql.anilist.AniListUpdateMangaMutation
-import mihon.graphql.anilist.type.FuzzyDateInput
 import okhttp3.OkHttpClient
 import tachiyomi.core.common.util.system.logcat
 import kotlin.time.Duration.Companion.minutes

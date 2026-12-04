@@ -1,12 +1,12 @@
+import bakami.gradle.configurations.configureKotlin
+import bakami.gradle.extensions.alias
+import bakami.gradle.extensions.bakamix
+import bakami.gradle.extensions.configureTest
+import bakami.gradle.extensions.coreLibraryDesugaring
+import bakami.gradle.extensions.libs
+import bakami.gradle.extensions.plugins
+import bakami.gradle.extensions.release
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
-import mihon.gradle.configurations.configureKotlin
-import mihon.gradle.extensions.alias
-import mihon.gradle.extensions.configureTest
-import mihon.gradle.extensions.coreLibraryDesugaring
-import mihon.gradle.extensions.libs
-import mihon.gradle.extensions.mihonx
-import mihon.gradle.extensions.plugins
-import mihon.gradle.extensions.release
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -31,9 +31,9 @@ class PluginKotlinMultiplatform : Plugin<Project> {
             applyDefaultHierarchyTemplate()
 
             android {
-                minSdk = mihonx.versions.android.sdk.min.get().toInt()
+                minSdk = bakamix.versions.android.sdk.min.get().toInt()
                 compileSdk {
-                    version = release(mihonx.versions.android.sdk.compile)
+                    version = release(bakamix.versions.android.sdk.compile)
                 }
                 enableCoreLibraryDesugaring = true
             }

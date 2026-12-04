@@ -1,14 +1,14 @@
 package eu.kanade.tachiyomi.data.track.shikimori
 
+import bakami.graphql.shikimori.ShikimoriGetLibMangaQuery
+import bakami.graphql.shikimori.ShikimoriGetMangaDetailsQuery
+import bakami.graphql.shikimori.ShikimoriSearchMangaQuery
+import bakami.graphql.shikimori.fragment.MangaFragment
+import bakami.graphql.shikimori.type.MangaKindEnum
+import bakami.graphql.shikimori.type.MangaStatusEnum
+import bakami.graphql.shikimori.type.UserRateStatusEnum
 import eu.kanade.tachiyomi.data.database.models.Track
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
-import mihon.graphql.shikimori.ShikimoriGetLibMangaQuery
-import mihon.graphql.shikimori.ShikimoriGetMangaDetailsQuery
-import mihon.graphql.shikimori.ShikimoriSearchMangaQuery
-import mihon.graphql.shikimori.fragment.MangaFragment
-import mihon.graphql.shikimori.type.MangaKindEnum
-import mihon.graphql.shikimori.type.MangaStatusEnum
-import mihon.graphql.shikimori.type.UserRateStatusEnum
 
 internal fun ShikimoriGetLibMangaQuery.Manga.toTrack(trackId: Long): Track {
     val sManga = this

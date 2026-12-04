@@ -16,6 +16,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import bakami.app.di.appGraph
 import com.hippo.unifile.UniFile
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.domain.ui.model.ThemeMode
@@ -24,7 +25,6 @@ import eu.kanade.tachiyomi.ui.base.delegate.ThemingDelegate
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.util.lang.truncateCenter
 import logcat.LogPriority
-import mihon.app.di.appGraph
 import rikka.shizuku.ShizukuProvider
 import rikka.sui.Sui
 import tachiyomi.core.common.i18n.stringResource

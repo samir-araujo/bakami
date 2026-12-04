@@ -4,14 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MigrateMangaRoute
+import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.automirroredrounded.Help
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.browse.MigrateSourceScreen
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MigrateMangaRoute
-import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.automirroredrounded.Help
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 

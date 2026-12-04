@@ -1,6 +1,10 @@
 package eu.kanade.tachiyomi.extension
 
 import android.content.Context
+import bakami.core.metro.AppCoroutineScope
+import bakami.domain.extension.interactor.UpdateExtensionStores
+import bakami.domain.extension.model.ExtensionStore
+import bakami.domain.extension.repository.ExtensionStoreRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -34,10 +38,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
-import mihon.core.metro.AppCoroutineScope
-import mihon.domain.extension.interactor.UpdateExtensionStores
-import mihon.domain.extension.model.ExtensionStore
-import mihon.domain.extension.repository.ExtensionStoreRepository
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.i18n.MR

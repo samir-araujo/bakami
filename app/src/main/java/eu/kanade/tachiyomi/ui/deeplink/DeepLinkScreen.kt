@@ -7,12 +7,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import bakami.core.navigation.GlobalSearchRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MangaRoute
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
-import mihon.core.navigation.GlobalSearchRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource

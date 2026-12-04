@@ -6,6 +6,10 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
+import bakami.app.di.appGraph
+import bakami.data.dalvik.DelegateLastClassLoaderCompat
+import bakami.domain.extension.model.ContentWarning
+import bakami.domain.extension.model.ExtensionStore
 import eu.kanade.domain.extension.interactor.TrustExtension
 import eu.kanade.tachiyomi.extension.model.Extension
 import eu.kanade.tachiyomi.source.Source
@@ -18,10 +22,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
-import mihon.app.di.appGraph
-import mihon.data.dalvik.DelegateLastClassLoaderCompat
-import mihon.domain.extension.model.ContentWarning
-import mihon.domain.extension.model.ExtensionStore
 import tachiyomi.core.common.util.system.logcat
 import java.io.File
 import java.io.IOException

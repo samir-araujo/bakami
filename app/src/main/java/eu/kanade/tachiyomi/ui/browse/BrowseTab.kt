@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.ResultEffect
+import bakami.core.navigation.GlobalSearchRoute
+import bakami.core.navigation.LocalNavigator
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.tachiyomi.ui.browse.extension.ExtensionsViewModel
@@ -15,8 +17,6 @@ import eu.kanade.tachiyomi.ui.browse.migration.sources.migrateSourceTab
 import eu.kanade.tachiyomi.ui.browse.source.sourcesTab
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
 import eu.kanade.tachiyomi.ui.main.MainActivity
-import mihon.core.navigation.GlobalSearchRoute
-import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
 
 @Composable

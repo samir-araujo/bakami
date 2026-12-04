@@ -6,6 +6,10 @@ import androidx.compose.ui.util.fastFilter
 import androidx.compose.ui.util.fastMap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import bakami.core.common.utils.mutate
+import bakami.core.metro.AppCoroutineScope
+import bakami.domain.library.model.search.QueryNode
+import bakami.feature.library.matches
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -45,10 +49,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.withContext
-import mihon.core.common.utils.mutate
-import mihon.core.metro.AppCoroutineScope
-import mihon.domain.library.model.search.QueryNode
-import mihon.feature.library.matches
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.util.lang.SubscriberGate

@@ -6,6 +6,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import bakami.core.metro.AppCoroutineScope
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MangaNotesRoute
+import bakami.core.navigation.MangaRoute
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -21,10 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import mihon.core.metro.AppCoroutineScope
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaNotesRoute
-import mihon.core.navigation.MangaRoute
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.interactor.UpdateMangaNotes
 import tachiyomi.domain.manga.model.Manga

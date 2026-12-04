@@ -3,10 +3,10 @@ package eu.kanade.tachiyomi.extension.installer
 import android.app.Service
 import android.net.Uri
 import androidx.annotation.CallSuper
+import bakami.app.di.appGraph
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.extension.model.InstallStep
 import logcat.LogPriority
-import mihon.app.di.appGraph
 import tachiyomi.core.common.util.system.logcat
 import java.util.Collections
 import java.util.concurrent.CopyOnWriteArraySet

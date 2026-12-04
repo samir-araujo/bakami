@@ -8,17 +8,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import bakami.core.navigation.ExtensionDetailsRoute
+import bakami.core.navigation.ExtensionFilterRoute
+import bakami.core.navigation.ExtensionStoresRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.WebViewRoute
 import eu.kanade.presentation.browse.ExtensionScreen
 import eu.kanade.presentation.browse.PrivateExtensionUninstallDialog
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
 import eu.kanade.tachiyomi.extension.model.Extension
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
-import mihon.core.navigation.ExtensionDetailsRoute
-import mihon.core.navigation.ExtensionFilterRoute
-import mihon.core.navigation.ExtensionStoresRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.WebViewRoute
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 

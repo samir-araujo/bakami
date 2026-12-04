@@ -1,9 +1,9 @@
 package eu.kanade.tachiyomi.data.backup.restore.restorers
 
+import bakami.domain.extension.model.ExtensionStore
+import bakami.domain.extension.repository.ExtensionStoreRepository
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.models.BackupExtensionStore
-import mihon.domain.extension.model.ExtensionStore
-import mihon.domain.extension.repository.ExtensionStoreRepository
 
 @Inject
 class ExtensionStoreRestorer(

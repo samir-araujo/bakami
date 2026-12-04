@@ -1,6 +1,11 @@
 package eu.kanade.tachiyomi.data.track.suwayomi
 
 import android.content.SharedPreferences
+import bakami.graphql.suwayomi.SuwayomiGetMangaQuery
+import bakami.graphql.suwayomi.SuwayomiGetMangaUnreadChaptersQuery
+import bakami.graphql.suwayomi.SuwayomiMarkAndDeleteChaptersMutation
+import bakami.graphql.suwayomi.SuwayomiMarkChaptersReadMutation
+import bakami.graphql.suwayomi.SuwayomiUpdateMangaProgressMutation
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.network.okHttpClient
 import eu.kanade.tachiyomi.data.database.models.Track
@@ -10,11 +15,6 @@ import eu.kanade.tachiyomi.source.ConfigurableSource
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.source.sourcePreferences
 import kotlinx.coroutines.Dispatchers
-import mihon.graphql.suwayomi.SuwayomiGetMangaQuery
-import mihon.graphql.suwayomi.SuwayomiGetMangaUnreadChaptersQuery
-import mihon.graphql.suwayomi.SuwayomiMarkAndDeleteChaptersMutation
-import mihon.graphql.suwayomi.SuwayomiMarkChaptersReadMutation
-import mihon.graphql.suwayomi.SuwayomiUpdateMangaProgressMutation
 import tachiyomi.domain.source.service.SourceManager
 import java.security.MessageDigest
 

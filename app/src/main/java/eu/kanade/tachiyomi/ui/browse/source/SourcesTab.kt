@@ -4,6 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import bakami.core.navigation.BrowseSourceRoute
+import bakami.core.navigation.GlobalSearchRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.SourcesFilterRoute
+import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.FilterList
+import bakami.icons.materialsymbols.rounded.TravelExplore
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.browse.SourceOptionsDialog
 import eu.kanade.presentation.browse.SourcesScreen
@@ -11,13 +18,6 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import mihon.core.navigation.BrowseSourceRoute
-import mihon.core.navigation.GlobalSearchRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.SourcesFilterRoute
-import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.rounded.FilterList
-import mihon.icons.materialsymbols.rounded.TravelExplore
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 

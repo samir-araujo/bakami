@@ -1,12 +1,12 @@
-import mihon.gradle.Config
+import bakami.gradle.Config
 
 plugins {
-    alias(mihonx.plugins.android.library)
-    alias(mihonx.plugins.spotless)
+    alias(bakamix.plugins.android.library)
+    alias(bakamix.plugins.spotless)
 }
 
 android {
-    namespace = "mihon.telemetry"
+    namespace = "bakami.telemetry"
 
     sourceSets {
         getByName("main") {

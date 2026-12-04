@@ -1,8 +1,8 @@
 package tachiyomi.source.local.metadata
 
+import bakami.core.archive.EpubReader
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
-import mihon.core.archive.EpubReader
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Locale

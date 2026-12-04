@@ -1,5 +1,14 @@
 package eu.kanade.tachiyomi.data.track.kitsu
 
+import bakami.graphql.kitsu.KitsuAddLibMangaMutation
+import bakami.graphql.kitsu.KitsuDeleteLibEntryMutation
+import bakami.graphql.kitsu.KitsuFindLibMangaQuery
+import bakami.graphql.kitsu.KitsuGetCurrentAccountQuery
+import bakami.graphql.kitsu.KitsuGetMangaDetailsByIdQuery
+import bakami.graphql.kitsu.KitsuGetMangaDetailsBySlugQuery
+import bakami.graphql.kitsu.KitsuSearchMangaByTitleQuery
+import bakami.graphql.kitsu.KitsuUpdateLibMangaMutation
+import bakami.graphql.kitsu.type.MangaSubtypeEnum
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.Optional
 import com.apollographql.apollo.network.okHttpClient
@@ -15,15 +24,6 @@ import eu.kanade.tachiyomi.network.parseAs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import mihon.graphql.kitsu.KitsuAddLibMangaMutation
-import mihon.graphql.kitsu.KitsuDeleteLibEntryMutation
-import mihon.graphql.kitsu.KitsuFindLibMangaQuery
-import mihon.graphql.kitsu.KitsuGetCurrentAccountQuery
-import mihon.graphql.kitsu.KitsuGetMangaDetailsByIdQuery
-import mihon.graphql.kitsu.KitsuGetMangaDetailsBySlugQuery
-import mihon.graphql.kitsu.KitsuSearchMangaByTitleQuery
-import mihon.graphql.kitsu.KitsuUpdateLibMangaMutation
-import mihon.graphql.kitsu.type.MangaSubtypeEnum
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody

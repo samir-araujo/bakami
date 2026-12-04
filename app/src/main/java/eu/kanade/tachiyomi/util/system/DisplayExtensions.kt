@@ -5,9 +5,9 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.view.View
+import bakami.presentation.core.util.isTabletUi
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.domain.ui.model.TabletUiMode
-import mihon.presentation.core.util.isTabletUi
 
 private const val TABLET_UI_REQUIRED_SCREEN_WIDTH_DP = 720
 

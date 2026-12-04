@@ -38,9 +38,9 @@ class AppUpdateChecker(
 
 val GITHUB_REPO: String by lazy {
     if (isNightlyBuildType) {
-        "mihonapp/mihon-preview"
+        "samir-araujo/bakami-preview"
     } else {
-        "mihonapp/mihon"
+        "samir-araujo/bakami"
     }
 }
 

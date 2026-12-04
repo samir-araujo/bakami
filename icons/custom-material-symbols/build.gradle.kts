@@ -1,14 +1,14 @@
 plugins {
-    alias(mihonx.plugins.android.library)
-    alias(mihonx.plugins.compose)
+    alias(bakamix.plugins.android.library)
+    alias(bakamix.plugins.compose)
 
-    alias(mihonx.plugins.spotless)
+    alias(bakamix.plugins.spotless)
 
     alias(libs.plugins.valkyrie)
 }
 
 android {
-    namespace = "mihon.icons.custommaterialsymbols"
+    namespace = "bakami.icons.custommaterialsymbols"
 }
 
 spotless {
@@ -20,7 +20,7 @@ spotless {
 }
 
 valkyrie {
-    packageName = "mihon.icons.custommaterialsymbols"
+    packageName = "bakami.icons.custommaterialsymbols"
     generateAtSync = true
 
     imageVector {

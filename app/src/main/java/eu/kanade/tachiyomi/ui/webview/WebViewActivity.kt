@@ -7,12 +7,12 @@ import android.os.Build
 import android.os.Bundle
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.net.toUri
+import bakami.core.navigation.LocalAssistUrl
+import bakami.core.navigation.WebViewRoute
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.util.view.setComposeContent
 import kotlinx.serialization.json.Json
-import mihon.core.navigation.LocalAssistUrl
-import mihon.core.navigation.WebViewRoute
 
 class WebViewActivity : BaseActivity() {
 

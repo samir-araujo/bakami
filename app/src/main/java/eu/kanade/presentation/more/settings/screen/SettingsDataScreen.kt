@@ -36,6 +36,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.core.net.toUri
+import bakami.app.di.appGraph
+import bakami.core.navigation.CreateBackupRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.RestoreBackupRoute
+import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.automirroredrounded.Help
 import com.hippo.unifile.UniFile
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.presentation.more.settings.screen.data.StorageInfo
@@ -55,12 +61,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import logcat.LogPriority
-import mihon.app.di.appGraph
-import mihon.core.navigation.CreateBackupRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.RestoreBackupRoute
-import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.automirroredrounded.Help
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.storage.displayablePath
 import tachiyomi.core.common.util.system.logcat
@@ -371,7 +371,7 @@ data object SettingsDataScreen : SearchableSettings {
                 options = exportOptions,
                 onConfirm = { options ->
                     exportOptions = options
-                    saveFileLauncher.launchOrToast(context, "mihon_library.csv")
+                    saveFileLauncher.launchOrToast(context, "bakami_library.csv")
                 },
                 onDismissRequest = { showDialog = false },
             )

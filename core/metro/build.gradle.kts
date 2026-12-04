@@ -1,12 +1,12 @@
 plugins {
-    alias(mihonx.plugins.android.library)
-    alias(mihonx.plugins.spotless)
+    alias(bakamix.plugins.android.library)
+    alias(bakamix.plugins.spotless)
 
     alias(libs.plugins.metro)
 }
 
 android {
-    namespace = "mihon.core.metro"
+    namespace = "bakami.core.metro"
 }
 
 dependencies {

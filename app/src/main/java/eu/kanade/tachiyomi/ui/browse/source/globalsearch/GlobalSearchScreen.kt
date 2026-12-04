@@ -7,11 +7,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import bakami.core.navigation.BrowseSourceRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MangaRoute
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.GlobalSearchScreen
-import mihon.core.navigation.BrowseSourceRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable

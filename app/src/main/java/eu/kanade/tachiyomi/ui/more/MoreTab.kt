@@ -7,6 +7,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.result.ResultEffect
+import bakami.core.navigation.AboutRoute
+import bakami.core.navigation.CategoryRoute
+import bakami.core.navigation.DownloadQueueRoute
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.StatsRoute
+import bakami.core.navigation.SupportUsRoute
+import bakami.presentation.core.util.isTabletUi
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -25,13 +32,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import mihon.core.navigation.AboutRoute
-import mihon.core.navigation.CategoryRoute
-import mihon.core.navigation.DownloadQueueRoute
-import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.StatsRoute
-import mihon.core.navigation.SupportUsRoute
-import mihon.presentation.core.util.isTabletUi
 
 @Composable
 fun MoreTab() {

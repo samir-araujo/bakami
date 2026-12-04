@@ -1,8 +1,8 @@
 package eu.kanade.tachiyomi.data.backup.models
 
+import bakami.core.common.extensions.toInstantOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
-import mihon.core.common.extensions.toInstantOrNull
 import tachiyomi.domain.history.model.History
 
 @Serializable
