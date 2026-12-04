@@ -1,5 +1,12 @@
 # Bakami
 
+## Glossary
+
+- **Source** ("fonte"): an entry in Browse → Sources, usually from an extension (`Source` in code).
+- **Scanlator** (subsource, "subfonte"): a group a source aggregates, such as Vortex or Asura on Atsumaru
+  (`Chapter.scanlator`). The same chapter can come from several scanlators; they are copies of one chapter, not
+  separate chapters.
+
 ## Code
 
 - Android app in Kotlin and Jetpack Compose, split into Gradle modules (`app`, `domain`, `data`,
