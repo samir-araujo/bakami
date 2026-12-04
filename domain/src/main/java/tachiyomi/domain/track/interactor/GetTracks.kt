@@ -21,6 +21,8 @@ class GetTracks(
         }
     }
 
+    suspend fun await(): List<Track> = trackRepository.getTracks()
+
     suspend fun await(mangaId: Long): List<Track> {
         return try {
             trackRepository.getTracksByMangaId(mangaId)

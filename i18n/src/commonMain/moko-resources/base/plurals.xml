@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="mangaBakaImportScreen.addedMany">
+        <item quantity="one">%1$d series added to the library</item>
+        <item quantity="other">%1$d series added to the library</item>
+    </plurals>
+
+    <plurals name="mangaBakaImportScreen.toReview">
+        <item quantity="one">%1$d to review</item>
+        <item quantity="other">%1$d to review</item>
+    </plurals>
+
     <plurals name="lock_after_mins">
         <item quantity="one">After %1$s minute</item>
         <item quantity="other">After %1$s minutes</item>

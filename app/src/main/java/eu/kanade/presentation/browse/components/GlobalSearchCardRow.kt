@@ -3,6 +3,7 @@ package eu.kanade.presentation.browse.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -29,6 +30,7 @@ fun GlobalSearchCardRow(
     getManga: @Composable (Manga) -> State<Manga>,
     onClick: (Manga) -> Unit,
     onLongClick: (Manga) -> Unit,
+    coverBadgeEnd: (@Composable RowScope.(Manga) -> Unit)? = null,
 ) {
     if (titles.isEmpty()) {
         EmptyResultItem()
@@ -47,6 +49,7 @@ fun GlobalSearchCardRow(
                 isFavorite = title.favorite,
                 onClick = { onClick(title) },
                 onLongClick = { onLongClick(title) },
+                coverBadgeEnd = coverBadgeEnd?.let { badge -> { badge(title) } },
             )
         }
     }
@@ -59,6 +62,7 @@ private fun MangaItem(
     isFavorite: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    coverBadgeEnd: (@Composable RowScope.() -> Unit)?,
 ) {
     Box(modifier = Modifier.width(96.dp)) {
         MangaComfortableGridItem(
@@ -68,6 +72,7 @@ private fun MangaItem(
             coverBadgeStart = {
                 InLibraryBadge(enabled = isFavorite)
             },
+            coverBadgeEnd = coverBadgeEnd,
             coverAlpha = if (isFavorite) CommonMangaItemDefaults.BrowseFavoriteCoverAlpha else 1f,
             onClick = onClick,
             onLongClick = onLongClick,

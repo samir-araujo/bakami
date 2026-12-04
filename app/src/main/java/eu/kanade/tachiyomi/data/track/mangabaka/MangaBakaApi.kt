@@ -6,11 +6,16 @@ import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.data.database.models.Track
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaItem
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaItemResult
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaItemTitle
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaLibraryItem
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaLibraryResult
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaListEntry
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaListResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaOAuth
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaSearchResult
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaUserProfile
 import eu.kanade.tachiyomi.data.track.mangabaka.dto.MangaBakaUserProfileResponse
+import eu.kanade.tachiyomi.data.track.mangabaka.dto.chooseBestTitle
 import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.network.DELETE
 import eu.kanade.tachiyomi.network.GET
@@ -122,16 +127,7 @@ class MangaBakaApi(
                         .parseAs<MangaBakaItemResult>()
                         .data
 
-                    Track.create(trackerId).apply {
-                        remote_id = track.remote_id
-                        title = additionalData.chooseBestTitle()
-                        status = userData.getStatus()
-                        score = userData.rating?.toDouble() ?: 0.0
-                        started_reading_date = parseIsoDateAsLocalStartOfDay(userData.startDate) ?: 0
-                        finished_reading_date = parseIsoDateAsLocalStartOfDay(userData.finishDate) ?: 0
-                        last_chapter_read = userData.progressChapter ?: 0.0
-                        private = userData.isPrivate
-                    }
+                    userData.toTrack(track.remote_id, additionalData.chooseBestTitle())
                 } catch (e: HttpException) {
                     if (e.code == 404) {
                         null
@@ -140,6 +136,51 @@ class MangaBakaApi(
                     }
                 }
             }
+        }
+    }
+
+    suspend fun getLibrary(): List<MangaBakaRemoteEntry> {
+        return withContext(Dispatchers.IO) {
+            with(json) {
+                val items = mutableListOf<MangaBakaLibraryItem>()
+                // shortcut: the API serves at most 12,000 entries through paging, use /v2/my/library/changes past that
+                for (page in 1..LIBRARY_MAX_PAGES) {
+                    val url = "$API_BASE_URL/v2/my/library".toUri().buildUpon()
+                        .appendQueryParameter("page", page.toString())
+                        .appendQueryParameter("limit", LIBRARY_PAGE_SIZE.toString())
+                        .build()
+                    val pageItems = authClient.newCall(GET(url.toString()))
+                        .awaitSuccess()
+                        .parseAs<MangaBakaLibraryResult>()
+                        .data
+                    items += pageItems
+                    if (pageItems.size < LIBRARY_PAGE_SIZE) break
+                }
+
+                // Novels have no chapters to match in manga sources, as in search
+                items.filter { it.series.type != "novel" }.map { item ->
+                    val series = item.series
+                    MangaBakaRemoteEntry(
+                        track = item.entry.toTrack(series.id, chooseBestTitle(series.id, series.titles)),
+                        titles = series.titles.orEmpty(),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun MangaBakaListEntry.toTrack(seriesId: Long, seriesTitle: String): Track {
+        val entry = this
+        return Track.create(trackerId).apply {
+            remote_id = seriesId
+            title = seriesTitle
+            status = entry.getStatus()
+            score = entry.rating?.toDouble() ?: 0.0
+            started_reading_date = parseIsoDateAsLocalStartOfDay(entry.startDate) ?: 0
+            finished_reading_date = parseIsoDateAsLocalStartOfDay(entry.finishDate) ?: 0
+            last_chapter_read = entry.progressChapter ?: 0.0
+            private = entry.isPrivate
+            tracking_url = "$BASE_URL/$seriesId"
         }
     }
 
@@ -307,6 +348,9 @@ class MangaBakaApi(
 
         private const val APP_JSON = "application/json"
 
+        private const val LIBRARY_PAGE_SIZE = 100
+        private const val LIBRARY_MAX_PAGES = 120
+
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private const val RATE_LIMIT_RETRIES = 3
         private const val DEFAULT_RETRY_AFTER_SECONDS = 10L
@@ -357,3 +401,9 @@ class MangaBakaApi(
         }
     }
 }
+
+/** An entry of the user's MangaBaka library, with every known title of its series. */
+data class MangaBakaRemoteEntry(
+    val track: Track,
+    val titles: List<MangaBakaItemTitle>,
+)

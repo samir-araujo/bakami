@@ -52,6 +52,10 @@ class TrackPreferences(
 
     val mangabakaScoreType: Preference<String> = preferenceStore.getString("mangabaka_score_type", MangaBaka.STEP_1)
 
+    /** Series ids of MangaBaka entries the user chose not to import. */
+    val mangabakaIgnoredImports: Preference<Set<String>> =
+        preferenceStore.getStringSet("mangabaka_ignored_imports", emptySet())
+
     val autoUpdateTrack: Preference<Boolean> = preferenceStore.getBoolean("pref_auto_update_manga_sync_key", true)
 
     val autoUpdateTrackOnMarkRead: Preference<AutoTrackState> = preferenceStore.getEnum(

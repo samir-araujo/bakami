@@ -130,6 +130,8 @@ class MangaBaka(
             ?.let(api::parseSearchItem)
     }
 
+    suspend fun getLibrary(): List<MangaBakaRemoteEntry> = api.getLibrary()
+
     override suspend fun refresh(track: Track): Track {
         val remoteTrack = api.findLibManga(track) ?: throw Exception("Could not find manga")
         track.copyPersonalFrom(remoteTrack)

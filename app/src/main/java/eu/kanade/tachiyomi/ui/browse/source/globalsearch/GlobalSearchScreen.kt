@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.navigation3.runtime.result.LocalResultEventBus
 import bakami.core.navigation.BrowseSourceRoute
 import bakami.core.navigation.LocalNavigator
 import bakami.core.navigation.MangaRoute
@@ -18,8 +19,10 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 fun GlobalSearchScreen(
     searchQuery: String,
     extensionFilter: String?,
+    pickManga: Boolean,
 ) {
     val navigator = LocalNavigator.current
+    val resultEventBus = LocalResultEventBus.current
 
     val viewModel =
         assistedMetroViewModel<GlobalSearchViewModel, GlobalSearchViewModel.Factory> {
@@ -60,8 +63,17 @@ fun GlobalSearchScreen(
             onClickSource = {
                 navigator.push(BrowseSourceRoute(it.id, state.searchQuery))
             },
-            onClickItem = { navigator.push(MangaRoute(it.id, true)) },
+            onClickItem = {
+                if (pickManga) {
+                    resultEventBus.sendResult(result = GlobalSearchPickEvent(it.id))
+                    navigator.pop()
+                } else {
+                    navigator.push(MangaRoute(it.id, true))
+                }
+            },
             onLongClickItem = { navigator.push(MangaRoute(it.id, true)) },
         )
     }
 }
+
+data class GlobalSearchPickEvent(val mangaId: Long)

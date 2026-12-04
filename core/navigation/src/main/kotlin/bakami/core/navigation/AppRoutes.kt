@@ -36,10 +36,15 @@ data class TrackInfoDialogRoute(
 data class GlobalSearchRoute(
     val searchQuery: String = "",
     val extensionFilter: String? = null,
+    /** Return the tapped manga to the previous screen instead of opening it. */
+    val pickManga: Boolean = false,
 ) : NavKey
 
 @Serializable
 data object UpcomingRoute : NavKey
+
+@Serializable
+data object MangaBakaImportRoute : NavKey
 
 @Serializable
 data class BrowseSourceRoute(

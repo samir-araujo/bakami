@@ -1101,4 +1101,20 @@
     <string name="donationCampaign.paragraph3">Regardless, Mihon will continue to be maintained by me and the volunteers, and it will stay open source.</string>
     <string name="donationCampaign.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">Dismiss</string>
+    <string name="mangaBakaImportScreen.title">Import MangaBaka library</string>
+    <string name="mangaBakaImportScreen.summary">Add your MangaBaka list to the library, with status and reading progress</string>
+    <string name="mangaBakaImportScreen.noSources">Install a source before importing your MangaBaka library</string>
+    <string name="mangaBakaImportScreen.pickSource">Choose the main source. Each entry of your MangaBaka list is searched there and added when the title matches.</string>
+    <string name="mangaBakaImportScreen.progress">Importing %1$d of %2$d</string>
+    <string name="mangaBakaImportScreen.unmatched">Not found in the main source. Pick the right entry from the results of each source below, or hide the ones you don't want to import.</string>
+    <string name="mangaBakaImportScreen.searchAgain">Search again</string>
+    <string name="mangaBakaImportScreen.ignore">Don't import</string>
+    <string name="mangaBakaImportScreen.ignored">%1$s won't be imported</string>
+    <string name="mangaBakaImportScreen.added">%1$s added to the library</string>
+    <string name="mangaBakaImportScreen.undo">Undo</string>
+    <string name="mangaBakaImportScreen.pickFirstCandidates">Add the first result of each</string>
+    <string name="mangaBakaImportScreen.sameTitle">Same title</string>
+    <string name="mangaBakaImportScreen.done">Your MangaBaka library is imported</string>
+    <string name="mangaBakaImportScreen.pickFailed">Could not add %1$s, try again or pick another source</string>
+    <string name="mangaBakaImportScreen.error">Could not load your MangaBaka library</string>
 </resources>

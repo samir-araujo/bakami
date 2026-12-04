@@ -2,6 +2,7 @@ package bakami.core.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import bakami.feature.mangabaka.MangaBakaImportScreen
 import bakami.feature.migration.config.MigrationConfigScreen
 import bakami.feature.migration.list.MigrationListScreen
 import bakami.feature.support.SupportUsScreen
@@ -81,11 +82,14 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
 
     entry<GlobalSearchRoute> { route ->
-        GlobalSearchScreen(route.searchQuery, route.extensionFilter)
+        GlobalSearchScreen(route.searchQuery, route.extensionFilter, route.pickManga)
     }
 
     entry<UpcomingRoute> {
         UpcomingScreen()
+    }
+    entry<MangaBakaImportRoute> {
+        MangaBakaImportScreen()
     }
 
     entry<BrowseSourceRoute> { route ->

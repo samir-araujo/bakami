@@ -22,6 +22,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import bakami.app.di.appGraph
+import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MangaBakaImportRoute
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.automirroredrounded.Help
 import bakami.icons.materialsymbols.rounded.Close
@@ -91,6 +94,9 @@ data object SettingsTrackingScreen : SearchableSettings {
         val trackPreferences = remember { context.appGraph.trackPreferences }
         val trackerManager = remember { context.appGraph.trackerManager }
         val sourceManager = remember { context.appGraph.sourceManager }
+        val navigator = LocalNavigator.current
+        val isMangaBakaLoggedIn by trackerManager.mangaBaka.isLoggedInFlow
+            .collectAsState(trackerManager.mangaBaka.isLoggedIn)
 
         var dialog by remember { mutableStateOf<Any?>(null) }
         dialog?.run {
@@ -145,6 +151,12 @@ data object SettingsTrackingScreen : SearchableSettings {
                         tracker = trackerManager.mangaBaka,
                         login = { context.openInBrowser(MangaBakaApi.authUrl(), forceDefaultBrowser = true) },
                         logout = { dialog = LogoutDialog(trackerManager.mangaBaka) },
+                    ),
+                    Preference.PreferenceItem.TextPreference(
+                        title = stringResource(MR.strings.mangaBakaImportScreen_title),
+                        subtitle = stringResource(MR.strings.mangaBakaImportScreen_summary),
+                        visible = isMangaBakaLoggedIn,
+                        onClick = { navigator.push(MangaBakaImportRoute) },
                     ),
                     Preference.PreferenceItem.TrackerPreference(
                         tracker = trackerManager.myAnimeList,
