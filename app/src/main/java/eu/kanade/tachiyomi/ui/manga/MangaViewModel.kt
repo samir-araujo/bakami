@@ -53,6 +53,7 @@ import eu.kanade.tachiyomi.source.getNameForMangaInfo
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.util.chapter.countWholeChapters
 import eu.kanade.tachiyomi.util.chapter.getNextUnread
+import eu.kanade.tachiyomi.util.chapter.keepScanlator
 import eu.kanade.tachiyomi.util.removeCovers
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.CancellationException
@@ -97,6 +98,7 @@ import tachiyomi.domain.chapter.model.NoChaptersException
 import tachiyomi.domain.chapter.service.calculateChapterGap
 import tachiyomi.domain.chapter.service.getChapterSort
 import tachiyomi.domain.chapter.service.missingChaptersCount
+import tachiyomi.domain.history.interactor.GetHistory
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.GetDuplicateLibraryManga
 import tachiyomi.domain.manga.interactor.GetMangaWithChapters
@@ -127,6 +129,7 @@ class MangaViewModel(
     private val downloadManager: DownloadManager,
     private val downloadCache: DownloadCache,
     private val getMangaAndChapters: GetMangaWithChapters,
+    private val getHistory: GetHistory,
     private val getDuplicateLibraryManga: GetDuplicateLibraryManga,
     private val getAvailableScanlators: GetAvailableScanlators,
     private val getExcludedScanlators: GetExcludedScanlators,
@@ -192,6 +195,9 @@ class MangaViewModel(
 
     private val isRefreshingData = MutableStateFlow(false)
 
+    /** The scanlator picked on this screen, until then the one last read or the one with the most chapters. */
+    private val chosenScanlator = MutableStateFlow<String?>(null)
+
     private val downloadStates = MutableStateFlow(emptyMap<Long, Download.State>())
 
     // Progress ticks often, so only the download indicators that read it recompose instead of every tick rebuilding
@@ -232,6 +238,7 @@ class MangaViewModel(
             source = source,
             sourceName = source.getNameForMangaInfo(sourcePreferences),
             chapters = chapters.toChapterListItems(manga),
+            lastReadScanlator = lastReadScanlator(chapters),
         )
     }
 
@@ -261,13 +268,13 @@ class MangaViewModel(
         mangaAndChapters,
         scanlators,
         trackers,
-        combine(selectedChapterIds, queuedDownloadStates.pausedWhileUnsubscribed(), ::Pair),
+        combine(selectedChapterIds, queuedDownloadStates.pausedWhileUnsubscribed(), chosenScanlator, ::Triple),
         combine(dialog, isRefreshingData, basePreferences.downloadedOnly.changes(), ::Triple),
     ) {
             mangaAndChapters,
             (availableScanlators, excludedScanlators),
             (trackingCount, hasLoggedInTrackers),
-            (selectedIds, downloads),
+            (selectedIds, downloads, chosenScanlator),
             (dialog, isRefreshingData, downloadedOnly),
         ->
         State.Success(
@@ -286,6 +293,7 @@ class MangaViewModel(
             },
             availableScanlators = availableScanlators,
             excludedScanlators = excludedScanlators,
+            chosenScanlator = chosenScanlator ?: mangaAndChapters.lastReadScanlator,
             trackingCount = trackingCount,
             hasLoggedInTrackers = hasLoggedInTrackers,
             isRefreshingData = isRefreshingData,
@@ -1096,11 +1104,24 @@ class MangaViewModel(
         }
     }
 
+    private suspend fun lastReadScanlator(chapters: List<Chapter>): String? {
+        val lastReadChapterId = getHistory.await(mangaId)
+            .filter { it.readAt != null }
+            .maxByOrNull { it.readAt!! }
+            ?.chapterId
+        return chapters.find { it.id == lastReadChapterId }?.scanlator
+    }
+
+    fun selectScanlator(scanlator: String) {
+        chosenScanlator.value = scanlator
+    }
+
     private data class MangaAndChapters(
         val manga: Manga,
         val source: Source,
         val sourceName: String,
         val chapters: List<ChapterList.Item>,
+        val lastReadScanlator: String?,
     )
 
     sealed interface State {
@@ -1116,6 +1137,7 @@ class MangaViewModel(
             val chapters: List<ChapterList.Item>,
             val availableScanlators: Set<String>,
             val excludedScanlators: Set<String>,
+            val chosenScanlator: String? = null,
             val trackingCount: Int = 0,
             val hasLoggedInTrackers: Boolean = false,
             val isRefreshingData: Boolean = false,
@@ -1123,8 +1145,26 @@ class MangaViewModel(
             val hideMissingChapters: Boolean = false,
             val downloadedOnly: Boolean = false,
         ) : State {
+            /** Scanlators the chapters come from, the one with the most chapters first. */
+            val chapterScanlators by lazy {
+                chapters.mapNotNull { it.chapter.scanlator }
+                    .groupingBy { it }
+                    .eachCount()
+                    .entries
+                    .sortedByDescending { it.value }
+                    .map { it.key }
+            }
+
+            val selectedScanlator by lazy {
+                chosenScanlator?.takeIf { it in chapterScanlators } ?: chapterScanlators.firstOrNull()
+            }
+
             val processedChapters by lazy {
-                chapters.applyFilters(manga).toList()
+                val keptChapterIds = chapters.map { it.chapter }
+                    .sortedBy { it.chapterNumber }
+                    .keepScanlator(selectedScanlator)
+                    .mapTo(HashSet()) { it.id }
+                chapters.fastFilter { it.id in keptChapterIds }.applyFilters(manga).toList()
             }
 
             val isAnySelected by lazy {

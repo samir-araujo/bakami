@@ -40,6 +40,18 @@ class ChapterRemoveDuplicatesTest {
     }
 
     @Test
+    fun `lists the chosen scanlator's chapters with the missing ones from others`() {
+        chapters.keepScanlator("QI").labels() shouldBe listOf(
+            "1.1 QI",
+            "1.2 QI",
+            "2.0 QI",
+            "3.0 Vortex",
+            "4.0 QI",
+            "5.0 Vortex",
+        )
+    }
+
+    @Test
     fun `counts parts and copies of a chapter once`() {
         chapters.countWholeChapters() shouldBe 5
     }

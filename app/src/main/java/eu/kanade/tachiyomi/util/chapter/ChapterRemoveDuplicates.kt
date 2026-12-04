@@ -26,6 +26,15 @@ fun List<Chapter>.removeDuplicates(currentChapter: Chapter): List<Chapter> {
     return (earlier + fromCurrent).flatten()
 }
 
+/**
+ * Returns [scanlator]'s chapters, with each chapter it lacks taken from another scanlator. Expects the list sorted
+ * ascending.
+ */
+fun List<Chapter>.keepScanlator(scanlator: String?): List<Chapter> {
+    val groups = groupBy { it.wholeNumber() }.values.toList()
+    return groups.keepOneScanlator(scanlator).flatten()
+}
+
 /** Walking away from the current chapter, stays on the last fallback scanlator until [chosen] has chapters again. */
 private fun List<List<Chapter>>.keepOneScanlator(chosen: String?): List<List<Chapter>> {
     var fallback = chosen

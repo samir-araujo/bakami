@@ -98,6 +98,7 @@ fun MangaScreen(
     onTagSearch: (String) -> Unit,
 
     onFilterButtonClicked: () -> Unit,
+    onScanlatorSelected: (String) -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
@@ -152,6 +153,7 @@ fun MangaScreen(
             onTagSearch = onTagSearch,
             onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterClicked = onFilterButtonClicked,
+            onScanlatorSelected = onScanlatorSelected,
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
             onSearch = onSearch,
@@ -189,6 +191,7 @@ fun MangaScreen(
             onTagSearch = onTagSearch,
             onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterButtonClicked = onFilterButtonClicked,
+            onScanlatorSelected = onScanlatorSelected,
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
             onSearch = onSearch,
@@ -232,6 +235,7 @@ private fun MangaScreenSmallImpl(
     onCopyTagToClipboard: (tag: String) -> Unit,
 
     onFilterClicked: () -> Unit,
+    onScanlatorSelected: (String) -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
@@ -421,6 +425,9 @@ private fun MangaScreenSmallImpl(
                             enabled = !isAnySelected,
                             chapterCount = state.chapterCount,
                             missingChapterCount = state.missingChapterCount,
+                            scanlators = state.chapterScanlators,
+                            selectedScanlator = state.selectedScanlator,
+                            onScanlatorSelected = onScanlatorSelected,
                             onClick = onFilterClicked,
                         )
                     }
@@ -464,6 +471,7 @@ fun MangaScreenLargeImpl(
     onCopyTagToClipboard: (tag: String) -> Unit,
 
     onFilterButtonClicked: () -> Unit,
+    onScanlatorSelected: (String) -> Unit,
     onRefresh: () -> Unit,
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
@@ -646,6 +654,9 @@ fun MangaScreenLargeImpl(
                                     enabled = !isAnySelected,
                                     chapterCount = state.chapterCount,
                                     missingChapterCount = state.missingChapterCount,
+                                    scanlators = state.chapterScanlators,
+                                    selectedScanlator = state.selectedScanlator,
+                                    onScanlatorSelected = onScanlatorSelected,
                                     onClick = onFilterButtonClicked,
                                 )
                             }
