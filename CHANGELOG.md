@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+
+## [v1.0.0] - 2026-12-04
 ### Added
 - Add a Discover tab to the library that shows popular series from a source of your choice, or what's trending on MangaBaka when you're connected
 - Import your MangaBaka list into the library with its status and reading progress (Settings → Tracking → Import MangaBaka library)
@@ -863,7 +865,8 @@ Same as v0.19.6
 - Branding to Mihon ([@AntsyLich](https://github.com/AntsyLich))
 - Minimum supported Android version to 8 ([@AntsyLich](https://github.com/AntsyLich)) ([`dfb3091`](https://github.com/mihonapp/mihon/commit/dfb3091e380dda3e9bfb64bf5c9a685cf3a03d0e))
 
-[unreleased]: https://github.com/mihonapp/mihon/compare/v0.21.3...main
+[unreleased]: https://github.com/samir-araujo/bakami/compare/v1.0.0...master
+[v1.0.0]: https://github.com/samir-araujo/bakami/releases/tag/v1.0.0
 [v0.21.3]: https://github.com/mihonapp/mihon/compare/v0.21.2...v0.21.3
 [v0.21.2]: https://github.com/mihonapp/mihon/compare/v0.21.1...v0.21.2
 [v0.21.1]: https://github.com/mihonapp/mihon/compare/v0.21.0...v0.21.1
