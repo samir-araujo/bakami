@@ -93,6 +93,8 @@ class Suwayomi(
         saveCredentials("user", "pass")
     }
 
+    override val syncsChapterProgress = true
+
     override fun getAcceptedSources(): List<String> = listOf("eu.kanade.tachiyomi.extension.all.tachidesk.Tachidesk")
 
     override suspend fun match(manga: DomainManga): TrackSearch? {

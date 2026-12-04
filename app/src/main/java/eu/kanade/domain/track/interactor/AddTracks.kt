@@ -71,28 +71,16 @@ class AddTracks(
         syncChapterProgressWithTrack.await(mangaId, track, tracker)
     }
 
-    suspend fun bindEnhancedTrackers(manga: Manga, source: Source) = withContext(Dispatchers.IO) {
+    suspend fun bindAutoTrackers(manga: Manga, source: Source) = withContext(Dispatchers.IO) {
         trackerManager.loggedInTrackers()
-            .filterIsInstance<EnhancedTracker>()
-            .filter { it.accept(source) }
-            .forEach { service ->
+            .filter { it !is EnhancedTracker || it.accept(source) }
+            .forEach { tracker ->
                 try {
-                    service.match(manga)?.let { track ->
-                        track.manga_id = manga.id
-                        val _ = (service as Tracker).bind(track)
-                        upsertTrack.await(track.toDomainTrack(idRequired = false)!!)
-
-                        syncChapterProgressWithTrack.await(
-                            manga.id,
-                            track.toDomainTrack(idRequired = false)!!,
-                            service,
-                        )
-                    }
+                    val track = tracker.match(manga) ?: return@forEach
+                    track.manga_id = manga.id
+                    bind(tracker, track, manga.id)
                 } catch (e: Exception) {
-                    logcat(
-                        LogPriority.WARN,
-                        e,
-                    ) { "Could not match manga: ${manga.title} with service $service" }
+                    logcat(LogPriority.WARN, e) { "Could not match manga: ${manga.title} with tracker $tracker" }
                 }
             }
     }

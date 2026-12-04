@@ -14,6 +14,7 @@ import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.serialization.json.Json
+import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.domain.track.model.Track as DomainTrack
 
@@ -30,6 +31,8 @@ class MangaBaka(
 
     override val supportsReadingDates: Boolean = true
     override val supportsPrivateTracking: Boolean = true
+
+    override val syncsChapterProgress: Boolean = true
 
     private val scorePreference = trackPreferences.mangabakaScoreType
 
@@ -117,6 +120,14 @@ class MangaBaka(
         }
 
         return api.search(query)
+    }
+
+    override suspend fun match(manga: Manga): TrackSearch? {
+        val title = normalizeTitle(manga.title)
+        if (title.isEmpty()) return null
+        return api.searchItems(manga.title)
+            .firstOrNull { item -> item.titles.orEmpty().any { normalizeTitle(it.title) == title } }
+            ?.let(api::parseSearchItem)
     }
 
     override suspend fun refresh(track: Track): Track {

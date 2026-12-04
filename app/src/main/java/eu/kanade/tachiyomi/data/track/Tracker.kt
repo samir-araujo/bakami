@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import okhttp3.OkHttpClient
+import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.track.model.Track as DomainTrack
 
 interface Tracker {
@@ -23,6 +24,10 @@ interface Tracker {
     val supportsReadingDates: Boolean
 
     val supportsPrivateTracking: Boolean
+
+    /** Whether chapters up to the remote progress get marked read in the app. */
+    val syncsChapterProgress: Boolean
+        get() = false
 
     @DrawableRes
     fun getLogo(): Int
@@ -51,6 +56,9 @@ interface Tracker {
     suspend fun bind(track: Track, hasReadChapters: Boolean = false): Track
 
     suspend fun search(query: String): List<TrackSearch>
+
+    /** Finds the manga on this tracker without asking the user, or null without a sure match. */
+    suspend fun match(manga: Manga): TrackSearch? = null
 
     suspend fun refresh(track: Track): Track
 

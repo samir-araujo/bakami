@@ -462,7 +462,7 @@ class MangaViewModel(
                 }
 
                 // Finally match with enhanced tracking when available
-                appScope.launch { addTracks.bindEnhancedTrackers(manga, state.source) }
+                appScope.launch { addTracks.bindAutoTrackers(manga, state.source) }
             }
         }
     }

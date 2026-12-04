@@ -181,7 +181,9 @@ class MangaBakaApi(
         }
     }
 
-    suspend fun search(search: String): List<TrackSearch> {
+    suspend fun search(search: String): List<TrackSearch> = searchItems(search).map { parseSearchItem(it) }
+
+    suspend fun searchItems(search: String): List<MangaBakaItem> {
         return withContext(Dispatchers.IO) {
             val url = "$API_BASE_URL/v1/series/search".toUri().buildUpon()
                 .appendQueryParameter("q", search)
@@ -192,12 +194,11 @@ class MangaBakaApi(
                     .awaitSuccess()
                     .parseAs<MangaBakaSearchResult>()
                     .data
-                    .map { parseSearchItem(it) }
             }
         }
     }
 
-    private fun parseSearchItem(item: MangaBakaItem): TrackSearch {
+    fun parseSearchItem(item: MangaBakaItem): TrackSearch {
         return TrackSearch.create(trackerId).apply {
             remote_id = item.id
             title = item.chooseBestTitle()

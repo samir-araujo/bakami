@@ -100,6 +100,8 @@ class Kavita(
         saveCredentials("user", "pass")
     }
 
+    override val syncsChapterProgress = true
+
     override fun getAcceptedSources() = listOf("eu.kanade.tachiyomi.extension.all.kavita.Kavita")
 
     override suspend fun match(manga: Manga): TrackSearch? =

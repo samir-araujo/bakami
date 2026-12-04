@@ -100,6 +100,8 @@ class Komga(
         saveCredentials("user", "pass")
     }
 
+    override val syncsChapterProgress = true
+
     override fun getAcceptedSources() = listOf("eu.kanade.tachiyomi.extension.all.komga.Komga")
 
     override suspend fun match(manga: Manga): TrackSearch? =

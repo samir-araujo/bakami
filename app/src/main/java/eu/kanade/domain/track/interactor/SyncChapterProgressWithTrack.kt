@@ -3,7 +3,6 @@ package eu.kanade.domain.track.interactor
 import dev.zacsweers.metro.Inject
 import eu.kanade.domain.track.model.toDbTrack
 import eu.kanade.domain.track.model.toDomainTrack
-import eu.kanade.tachiyomi.data.track.EnhancedTracker
 import eu.kanade.tachiyomi.data.track.Tracker
 import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
@@ -26,7 +25,7 @@ class SyncChapterProgressWithTrack(
         remoteTrack: Track,
         tracker: Tracker,
     ) {
-        if (tracker !is EnhancedTracker) {
+        if (!tracker.syncsChapterProgress) {
             return
         }
 
@@ -44,8 +43,11 @@ class SyncChapterProgressWithTrack(
         val updatedTrack = remoteTrack.copy(lastChapterRead = lastRead).toDbTrack()
 
         try {
-            // Trackers apply changes such as the status to this track; some return a search result
-            val _ = tracker.update(updatedTrack)
+            // Only push when local reading is ahead, which spares rate limited trackers a write per entry
+            if (lastRead > remoteTrack.lastChapterRead) {
+                // Trackers apply changes such as the status to this track; some return a search result
+                val _ = tracker.update(updatedTrack)
+            }
             updateChapter.awaitAll(chapterUpdates)
             upsertTrack.await(updatedTrack.toDomainTrack(idRequired = false)!!)
         } catch (e: Throwable) {

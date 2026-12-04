@@ -12,3 +12,6 @@ internal fun Track.toApiStatus() = when (status) {
     MangaBaka.REREADING -> "rereading"
     else -> throw NotImplementedError("Unknown status: $status")
 }
+
+/** Reduces a title to its letters and digits, so titles that differ only in case or punctuation match. */
+fun normalizeTitle(title: String): String = title.lowercase().filter(Char::isLetterOrDigit)

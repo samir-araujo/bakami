@@ -243,7 +243,7 @@ class BrowseSourceViewModel(
                 MangaUpdate(manga.id) { favoriteAt = null }
             } else {
                 setMangaDefaultChapterFlags.await(manga)
-                addTracks.bindEnhancedTrackers(manga, sourceManager.getOrStub(manga.source))
+                addTracks.bindAutoTrackers(manga, sourceManager.getOrStub(manga.source))
                 MangaUpdate(manga.id) { favoriteAt = Clock.System.now() }
             }
 

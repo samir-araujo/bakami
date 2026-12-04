@@ -1,6 +1,5 @@
 package eu.kanade.tachiyomi.data.track
 
-import eu.kanade.tachiyomi.data.track.model.TrackSearch
 import eu.kanade.tachiyomi.source.Source
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.track.model.Track
@@ -24,11 +23,6 @@ interface EnhancedTracker {
     fun getAcceptedSources(): List<String>
 
     fun loginNoop()
-
-    /**
-     * Similar to [Tracker].search, but only returns zero or one match.
-     */
-    suspend fun match(manga: Manga): TrackSearch?
 
     /**
      * Checks whether the provided source/track/manga triplet is from this [Tracker]

@@ -236,7 +236,7 @@ class HistoryViewModel(
             }
 
             // Sync with tracking services if applicable
-            appScope.launch { addTracks.bindEnhancedTrackers(manga, sourceManager.getOrStub(manga.source)) }
+            appScope.launch { addTracks.bindAutoTrackers(manga, sourceManager.getOrStub(manga.source)) }
         }
     }
 
