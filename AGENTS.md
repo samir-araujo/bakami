@@ -41,6 +41,10 @@ stop and tell the user.
 A change to behaviour or UI isn't done when it compiles. Run it on a device or emulator through every path it
 touches, edge cases included. Report what you ran, what you saw and what you couldn't check.
 
+To test, use the emulator already running from Android Studio, or start whatever else the change needs, such as a
+tablet or another Android version, creating the virtual device if it doesn't exist. `adb`, `emulator` and
+`avdmanager` live in the Android SDK (`$ANDROID_HOME`, `~/Library/Android/sdk` on macOS), which may not be on `PATH`.
+
 ## Commits
 
 - One concern per commit; each compiles on its own.
