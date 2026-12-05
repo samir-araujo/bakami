@@ -21,7 +21,7 @@ class MangaBakaLibraryTest {
                   "entry": {
                     "id": 3477552, "series_id": 84926, "user_id": "usr", "state": "reading", "rating": 85,
                     "progress_chapter": 12, "progress_volume": null, "priority": 20, "is_private": false,
-                    "start_date": "2026-10-27", "finish_date": null
+                    "start_date": "2026-10-27", "finish_date": null, "updated_at": "2026-11-03T21:14:05.123Z"
                   },
                   "lists": [],
                   "series": {
@@ -43,6 +43,7 @@ class MangaBakaLibraryTest {
         item.entry.getStatus() shouldBe MangaBaka.READING
         item.entry.progressChapter shouldBe 12.0
         item.entry.rating shouldBe 85
+        item.entry.updatedAt shouldBe "2026-11-03T21:14:05.123Z"
         chooseBestTitle(item.series.id, item.series.titles) shouldBe "One Piece"
     }
 

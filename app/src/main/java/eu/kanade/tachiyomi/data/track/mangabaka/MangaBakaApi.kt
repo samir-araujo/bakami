@@ -46,6 +46,7 @@ import java.math.RoundingMode
 import java.security.SecureRandom
 import java.util.Base64
 import java.util.Locale
+import kotlin.time.Instant
 import tachiyomi.domain.track.model.Track as DomainTrack
 
 class MangaBakaApi(
@@ -165,6 +166,7 @@ class MangaBakaApi(
                     MangaBakaRemoteEntry(
                         track = item.entry.toTrack(series.id, chooseBestTitle(series.id, series.titles)),
                         titles = series.titles.orEmpty(),
+                        updatedAt = item.entry.updatedAt?.let { Instant.parseOrNull(it) },
                     )
                 }
             }
@@ -429,4 +431,6 @@ class MangaBakaApi(
 data class MangaBakaRemoteEntry(
     val track: Track,
     val titles: List<MangaBakaItemTitle>,
+    /** When the entry last changed on MangaBaka, which is usually when its progress was last moved. */
+    val updatedAt: Instant? = null,
 )

@@ -33,7 +33,11 @@ import tachiyomi.core.common.preference.getAndSet
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.interactor.GetCategories
 import tachiyomi.domain.category.interactor.SetMangaCategories
+import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.interactor.SetMangaDefaultChapterFlags
+import tachiyomi.domain.history.interactor.GetHistory
+import tachiyomi.domain.history.interactor.UpsertHistory
+import tachiyomi.domain.history.model.HistoryUpdate
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.manga.model.Manga
@@ -66,6 +70,9 @@ class MangaBakaImporter(
     private val libraryPreferences: LibraryPreferences,
     private val trackPreferences: TrackPreferences,
     private val deleteTrack: DeleteTrack,
+    private val getChaptersByMangaId: GetChaptersByMangaId,
+    private val getHistory: GetHistory,
+    private val upsertHistory: UpsertHistory,
 ) {
 
     private val mutableState = MutableStateFlow<State>(State.Idle)
@@ -306,6 +313,7 @@ class MangaBakaImporter(
             .toDomainTrack()!!
         upsertTrack.await(refreshedTrack)
         syncChapterProgressWithTrack.await(linkedTrack.mangaId, refreshedTrack, mangaBaka)
+        recordLastRead(linkedTrack.mangaId, entry)
     }
 
     private suspend fun addToLibrary(manga: Manga, entry: MangaBakaRemoteEntry) {
@@ -322,6 +330,23 @@ class MangaBakaImporter(
         val track = entry.track.toDomainTrack(idRequired = false)!!.copy(mangaId = manga.id)
         upsertTrack.await(track)
         syncChapterProgressWithTrack.await(manga.id, track, mangaBaka)
+        recordLastRead(manga.id, entry)
+    }
+
+    /** Dates the chapter at the entry's progress with when it changed on MangaBaka, unless read here since. */
+    private suspend fun recordLastRead(mangaId: Long, entry: MangaBakaRemoteEntry) {
+        val updatedAt = entry.updatedAt ?: return
+        val progress = entry.track.last_chapter_read
+        // Adding an entry or rating it also changes it, so a date without progress isn't a read
+        if (progress <= 0) return
+        val lastReadHere = getHistory.await(mangaId).mapNotNull { it.readAt }.maxOrNull()
+        if (lastReadHere != null && lastReadHere >= updatedAt) return
+
+        val lastReadChapter = getChaptersByMangaId.await(mangaId)
+            .filter { it.isRecognizedNumber && it.chapterNumber <= progress }
+            .maxByOrNull { it.chapterNumber }
+            ?: return
+        upsertHistory.await(HistoryUpdate(lastReadChapter.id, updatedAt, sessionReadDuration = 0))
     }
 
     /**

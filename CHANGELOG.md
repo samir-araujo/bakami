@@ -11,6 +11,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- Importing the MangaBaka library brings in when you last read each series, so sorting by last read matches MangaBaka
+
 ### Changed
 - Import the MangaBaka library in the background, so you can keep using the app while it runs and follow its progress in the notifications
 
