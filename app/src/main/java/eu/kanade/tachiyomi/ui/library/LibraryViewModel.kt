@@ -360,6 +360,10 @@ class LibraryViewModel(
                     val item2Score = trackerScores[manga2.id] ?: defaultTrackerScoreSortValue
                     item1Score.compareTo(item2Score)
                 }
+                LibrarySort.Type.Smart -> {
+                    // MangaBaka's "Magic" order: what's left to read by last read, then what's caught up
+                    compareValuesBy(manga1.libraryManga, manga2.libraryManga, { it.unreadCount > 0 }, { it.lastRead })
+                }
                 LibrarySort.Type.Random -> {
                     error("Why Are We Still Here? Just To Suffer?")
                 }

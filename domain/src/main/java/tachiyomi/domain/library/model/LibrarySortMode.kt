@@ -31,6 +31,9 @@ data class LibrarySort(
         data object ChapterFetchDate : Type(0b00011000)
         data object DateAdded : Type(0b00011100)
         data object TrackerMean : Type(0b00100000)
+
+        /** MangaBaka's "Magic" order: series with chapters left by last read, then those caught up. */
+        data object Smart : Type(0b00100100)
         data object Random : Type(0b00111100)
 
         companion object {
@@ -78,6 +81,7 @@ data class LibrarySort(
                 Type.ChapterFetchDate,
                 Type.DateAdded,
                 Type.TrackerMean,
+                Type.Smart,
                 Type.Random,
             )
         }
@@ -106,6 +110,7 @@ data class LibrarySort(
                     "CHAPTER_FETCH_DATE" -> Type.ChapterFetchDate
                     "DATE_ADDED" -> Type.DateAdded
                     "TRACKER_MEAN" -> Type.TrackerMean
+                    "SMART" -> Type.Smart
                     "RANDOM" -> Type.Random
                     else -> Type.Alphabetical
                 }
@@ -128,6 +133,7 @@ data class LibrarySort(
             Type.ChapterFetchDate -> "CHAPTER_FETCH_DATE"
             Type.DateAdded -> "DATE_ADDED"
             Type.TrackerMean -> "TRACKER_MEAN"
+            Type.Smart -> "SMART"
             Type.Random -> "RANDOM"
         }
         val direction = if (direction == Direction.Ascending) "ASCENDING" else "DESCENDING"

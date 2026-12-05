@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- A "Smart" library sort, like MangaBaka's "Magic" order: the series you last read come first, and the ones you've read to the end go last
 - Importing the MangaBaka library brings in when you last read each series, so sorting by last read matches MangaBaka
 
 ### Changed
