@@ -83,6 +83,7 @@ import bakami.core.navigation.GlobalSearchRoute
 import bakami.core.navigation.HomeRoute
 import bakami.core.navigation.LocalAssistContentManager
 import bakami.core.navigation.LocalNavigator
+import bakami.core.navigation.MangaBakaImportRoute
 import bakami.core.navigation.MangaRoute
 import bakami.core.navigation.Navigator
 import bakami.core.navigation.NavigatorDisplay
@@ -667,6 +668,10 @@ class MainActivity : BaseActivity() {
             Constants.SHORTCUT_DOWNLOADS -> {
                 navigator.popToRoot()
                 TabEvent.More(toDownloads = true)
+            }
+            Constants.SHORTCUT_MANGABAKA_IMPORT -> {
+                navigator.replaceAll(MangaBakaImportRoute)
+                null
             }
             Intent.ACTION_APPLICATION_PREFERENCES -> {
                 navigator.popToRoot()

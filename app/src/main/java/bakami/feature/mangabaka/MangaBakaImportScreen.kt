@@ -28,14 +28,15 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.ResultEffect
 import bakami.core.navigation.GlobalSearchRoute
 import bakami.core.navigation.LocalNavigator
 import bakami.core.navigation.MangaRoute
 import bakami.feature.mangabaka.MangaBakaImportViewModel.Event
-import bakami.feature.mangabaka.MangaBakaImportViewModel.State
-import bakami.feature.mangabaka.MangaBakaImportViewModel.Unmatched
+import bakami.feature.mangabaka.MangaBakaImporter.State
+import bakami.feature.mangabaka.MangaBakaImporter.Unmatched
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.roundedfilled.VisibilityOff
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -61,6 +62,7 @@ fun MangaBakaImportScreen() {
     val navigator = LocalNavigator.current
     val viewModel = metroViewModel<MangaBakaImportViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val sources by viewModel.sources.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
 
@@ -121,19 +123,21 @@ fun MangaBakaImportScreen() {
     ) { paddingValues ->
         val modifier = Modifier.padding(paddingValues)
         when (val current = state) {
-            State.Loading -> LoadingScreen(modifier)
             State.Error -> EmptyScreen(MR.strings.mangaBakaImportScreen_error, modifier)
-            is State.PickSource -> if (current.sources.isEmpty()) {
-                EmptyScreen(MR.strings.mangaBakaImportScreen_noSources, modifier)
-            } else {
-                LazyColumn(modifier) {
-                    item { Hint(stringResource(MR.strings.mangaBakaImportScreen_pickSource)) }
-                    items(current.sources, key = { it.id }) { source ->
-                        TextPreferenceWidget(
-                            title = source.name,
-                            subtitle = source.lang,
-                            onPreferenceClick = { viewModel.import(source) },
-                        )
+            State.Idle -> {
+                val sourceList = sources
+                when {
+                    sourceList == null -> LoadingScreen(modifier)
+                    sourceList.isEmpty() -> EmptyScreen(MR.strings.mangaBakaImportScreen_noSources, modifier)
+                    else -> LazyColumn(modifier) {
+                        item { Hint(stringResource(MR.strings.mangaBakaImportScreen_pickSource)) }
+                        items(sourceList, key = { it.id }) { source ->
+                            TextPreferenceWidget(
+                                title = source.name,
+                                subtitle = source.lang,
+                                onPreferenceClick = { viewModel.import(source) },
+                            )
+                        }
                     }
                 }
             }
@@ -147,6 +151,15 @@ fun MangaBakaImportScreen() {
                 } else {
                     LinearProgressIndicator(progress = { current.done.toFloat() / current.total })
                     Text(stringResource(MR.strings.mangaBakaImportScreen_progress, current.done, current.total))
+                }
+                Text(
+                    text = stringResource(MR.strings.mangaBakaImportScreen_inBackground),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                TextButton(onClick = viewModel::cancel) {
+                    Text(stringResource(MR.strings.action_cancel))
                 }
             }
             is State.Done -> if (current.pending.isEmpty()) {

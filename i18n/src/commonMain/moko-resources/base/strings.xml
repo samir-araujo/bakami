@@ -1108,6 +1108,8 @@
     <string name="mangaBakaImportScreen.noSources">Install a source before importing your MangaBaka library</string>
     <string name="mangaBakaImportScreen.pickSource">Choose the main source. Each entry of your MangaBaka list is searched there and added when the title matches.</string>
     <string name="mangaBakaImportScreen.progress">Importing %1$d of %2$d</string>
+    <string name="mangaBakaImportScreen.inBackground">You can leave this screen and keep using the app. The import goes on in the background, with its progress in the notifications.</string>
+    <string name="mangaBakaImport.searchingOtherSources">Searching other sources for what wasn't found</string>
     <string name="mangaBakaImportScreen.unmatched">Not found in the main source. Pick the right entry from the results of each source below, or hide the ones you don't want to import.</string>
     <string name="mangaBakaImportScreen.searchAgain">Search again</string>
     <string name="mangaBakaImportScreen.ignore">Don't import</string>

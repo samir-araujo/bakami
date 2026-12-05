@@ -5,6 +5,7 @@ import bakami.core.metro.IsDebugBuild
 import bakami.data.cache.ChapterCache
 import bakami.domain.extension.interactor.GetExtensionStoreCountAsFlow
 import bakami.domain.extension.repository.ExtensionStoreRepository
+import bakami.feature.mangabaka.MangaBakaImportWorker
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
@@ -67,6 +68,7 @@ interface AppGraph : ViewModelGraph {
     fun inject(baseOAuthLoginActivity: BaseOAuthLoginActivity)
     fun inject(libraryUpdateWorker: LibraryUpdateWorker)
     fun inject(metadataUpdateWorker: MetadataUpdateWorker)
+    fun inject(mangaBakaImportWorker: MangaBakaImportWorker)
     fun inject(backupRestoreWorker: BackupRestoreWorker)
     fun inject(backupCreateWorker: BackupCreateWorker)
     fun inject(delayedTrackingUpdateWorker: DelayedTrackingUpdateWorker)
