@@ -16,7 +16,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Importing the MangaBaka library brings in when you last read each series, so sorting by last read matches MangaBaka
 
 ### Changed
-- New app icon
+- New app icon, and バカ in place of the old logo at the top of More and in notifications
 - Import the MangaBaka library in the background, so you can keep using the app while it runs and follow its progress in the notifications
 
 ## [v1.1.0] - 2026-12-04
