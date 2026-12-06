@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+
+## [v1.3.0] - 2026-12-06
 ### Added
 - The library opens with the series you're reading, in a large picture with a button to pick it up where you left off
 - Quick filters above the library: unread, downloaded, started and completed
@@ -909,7 +911,8 @@ Same as v0.19.6
 - Branding to Mihon ([@AntsyLich](https://github.com/AntsyLich))
 - Minimum supported Android version to 8 ([@AntsyLich](https://github.com/AntsyLich)) ([`dfb3091`](https://github.com/mihonapp/mihon/commit/dfb3091e380dda3e9bfb64bf5c9a685cf3a03d0e))
 
-[unreleased]: https://github.com/samir-araujo/bakami/compare/v1.2.0...master
+[unreleased]: https://github.com/samir-araujo/bakami/compare/v1.3.0...master
+[v1.3.0]: https://github.com/samir-araujo/bakami/compare/v1.2.0...v1.3.0
 [v1.2.0]: https://github.com/samir-araujo/bakami/compare/v1.1.0...v1.2.0
 [v1.1.0]: https://github.com/samir-araujo/bakami/compare/v1.0.0...v1.1.0
 [v1.0.0]: https://github.com/samir-araujo/bakami/releases/tag/v1.0.0
