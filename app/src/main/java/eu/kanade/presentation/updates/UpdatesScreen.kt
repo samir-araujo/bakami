@@ -1,18 +1,21 @@
 package eu.kanade.presentation.updates
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import bakami.core.designsystem.components.CoverBackdrop
@@ -73,6 +77,10 @@ fun UpdateScreen(
     }
 
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
+    val isListAtTop by remember {
+        derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
+    }
 
     Box {
         state.items.firstOrNull()?.let { latest ->
@@ -85,7 +93,7 @@ fun UpdateScreen(
         }
         Scaffold(
             containerColor = Color.Transparent,
-            topBar = { scrollBehavior ->
+            topBar = {
                 UpdatesAppBar(
                     onCalendarClicked = { onCalendarClicked() },
                     onUpdateLibrary = { scope.launch { val _ = onUpdateLibrary() } },
@@ -95,7 +103,7 @@ fun UpdateScreen(
                     onSelectAll = { onSelectAll(true) },
                     onInvertSelection = { onInvertSelection() },
                     onCancelActionMode = { onSelectAll(false) },
-                    scrollBehavior = scrollBehavior,
+                    isListAtTop = isListAtTop,
                 )
             },
             bottomBar = {
@@ -146,6 +154,7 @@ fun UpdateScreen(
                             }
                         } else {
                             FastScrollLazyColumn(
+                                state = listState,
                                 contentPadding = contentPadding,
                             ) {
                                 updatesLastUpdatedItem(lastUpdated)
@@ -178,14 +187,22 @@ private fun UpdatesAppBar(
     onSelectAll: () -> Unit,
     onInvertSelection: () -> Unit,
     onCancelActionMode: () -> Unit,
-    scrollBehavior: TopAppBarScrollBehavior,
+    isListAtTop: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    // Follows the list itself rather than a scroll behaviour, whose tracking can stay scrolled at the top of the
+    // list after a pull to refresh and hide the cover behind the bar
+    val backgroundColor by animateColorAsState(
+        when {
+            actionModeCounter > 0 -> MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp)
+            isListAtTop -> Color.Transparent
+            else -> MaterialTheme.colorScheme.surfaceContainer
+        },
+    )
     AppBar(
         modifier = modifier,
         title = stringResource(MR.strings.label_recent_updates),
-        // Shows the cover behind it, except in selection mode, which keeps its tint
-        backgroundColor = Color.Transparent.takeIf { actionModeCounter == 0 },
+        backgroundColor = backgroundColor,
         actions = {
             AppBarActions(
                 listOf(
@@ -226,7 +243,6 @@ private fun UpdatesAppBar(
                 ),
             )
         },
-        scrollBehavior = scrollBehavior,
     )
 }
 

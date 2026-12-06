@@ -1,5 +1,6 @@
 package eu.kanade.presentation.updates
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -70,9 +72,12 @@ internal fun UpdatesLastUpdatedHeader(
 ) {
     Text(
         text = stringResource(MR.strings.updates_last_update_info, relativeTimeSpanString(lastUpdated)),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.padding(horizontal = 16.dp, vertical = MaterialTheme.padding.small),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onPrimary,
+        modifier = modifier
+            .padding(horizontal = 16.dp, vertical = MaterialTheme.padding.small)
+            .background(MaterialTheme.colorScheme.primary, CircleShape)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
     )
 }
 
@@ -282,7 +287,7 @@ private fun UpdatesUiItem(
 /** A hairline under a row, inset like its content. */
 @Composable
 private fun Modifier.bottomDivider(): Modifier {
-    val color = MaterialTheme.colorScheme.outlineVariant
+    val color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
     return drawBehind {
         val stroke = 1.dp.toPx()
         val inset = 16.dp.toPx()
