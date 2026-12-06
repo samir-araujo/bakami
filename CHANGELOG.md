@@ -11,11 +11,16 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- The library opens with the series you're reading, in a large picture with a button to pick it up where you left off
+- Quick filters above the library: unread, downloaded, started and completed
+
 ### Changed
 - New Bakami colours, in a dark theme with rose highlights and a matching light theme
 - New fonts: Archivo for titles and Geist for text
 - A cleaner bottom bar, where only the open tab stands out, in rose
 - Covers show as cards with the author and how far you've read, and this is now the default look
+- The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed
 - The other colour themes, including the one that followed the wallpaper

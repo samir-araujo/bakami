@@ -3,6 +3,8 @@ package bakami.feature.discover
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -14,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -49,7 +52,8 @@ fun DiscoverContent(
         return
     }
 
-    Column {
+    val layoutDirection = LocalLayoutDirection.current
+    Column(Modifier.padding(top = contentPadding.calculateTopPadding())) {
         LazyRow(
             contentPadding = PaddingValues(horizontal = MaterialTheme.padding.medium),
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
@@ -70,7 +74,11 @@ fun DiscoverContent(
             columns = viewModel.getColumns(LocalConfiguration.current.orientation),
             displayMode = viewModel.displayMode,
             snackbarHostState = snackbarHostState,
-            contentPadding = contentPadding,
+            contentPadding = PaddingValues(
+                start = contentPadding.calculateStartPadding(layoutDirection),
+                end = contentPadding.calculateEndPadding(layoutDirection),
+                bottom = contentPadding.calculateBottomPadding(),
+            ),
             onWebViewClick = f@{
                 val httpSource = state.selectedSource as? HttpSource ?: return@f
                 navigator.push(

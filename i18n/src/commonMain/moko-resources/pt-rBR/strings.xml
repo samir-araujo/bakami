@@ -11,6 +11,7 @@
     <string name="label_library">Biblioteca</string>
     <string name="label_discover">Descobrir</string>
     <string name="library_reading_progress">Cap. %1$d/%2$d · %3$d%%</string>
+    <string name="library_continue_reading">Continuar lendo</string>
     <string name="label_recent_manga">Histórico</string>
     <string name="label_recent_updates">Atualizações</string>
     <string name="label_backup">Backup e restauração</string>

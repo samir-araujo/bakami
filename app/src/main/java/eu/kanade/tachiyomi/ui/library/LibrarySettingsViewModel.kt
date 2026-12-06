@@ -46,6 +46,18 @@ class LibrarySettingsViewModel(
         }
     }
 
+    fun clearFilters() {
+        listOf(
+            libraryPreferences.filterDownloaded,
+            libraryPreferences.filterUnread,
+            libraryPreferences.filterStarted,
+            libraryPreferences.filterBookmarked,
+            libraryPreferences.filterCompleted,
+            libraryPreferences.filterIntervalCustom,
+            *trackersFlow.value.map { libraryPreferences.filterTracking(it.id.toInt()) }.toTypedArray(),
+        ).forEach { it.set(TriState.DISABLED) }
+    }
+
     fun toggleTracker(id: Int) {
         toggleFilter { libraryPreferences.filterTracking(id) }
     }
