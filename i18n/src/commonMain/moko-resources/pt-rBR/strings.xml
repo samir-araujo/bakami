@@ -14,6 +14,10 @@
     <string name="library_continue_reading">Continuar lendo</string>
     <string name="history_chapter_finished">Lido</string>
     <string name="browse_global_search_hint">Busca global em todas as fontes…</string>
+    <string name="settings_search_hint">Buscar configurações</string>
+    <string name="settings_section_general">Geral</string>
+    <string name="settings_section_storage_security">Armazenamento e segurança</string>
+    <string name="settings_section_other">Outros</string>
     <string name="more_section_preferences">Preferências</string>
     <string name="more_categories_summary">Organize sua biblioteca em grupos</string>
     <string name="more_stats_summary">Tempo de leitura e capítulos lidos</string>
