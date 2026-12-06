@@ -25,9 +25,6 @@ import bakami.core.navigation.LocalBackButtonVisibility
 import bakami.core.navigation.LocalNavigator
 import bakami.core.navigation.NewUpdateRoute
 import bakami.core.navigation.OpenSourceLicensesRoute
-import bakami.icons.materialsymbols.MaterialSymbols
-import bakami.icons.materialsymbols.rounded.Public
-import bakami.icons.simpleicons.Discord
 import bakami.icons.simpleicons.Github
 import bakami.icons.simpleicons.SimpleIcons
 import eu.kanade.domain.ui.UiPreferences
@@ -49,7 +46,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
-import tachiyomi.core.common.Constants
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.release.interactor.GetApplicationRelease
 import tachiyomi.i18n.MR
@@ -163,13 +159,6 @@ fun AboutScreen() {
             }
 
             item {
-                TextPreferenceWidget(
-                    title = stringResource(MR.strings.privacy_policy),
-                    onPreferenceClick = { uriHandler.openUri("https://mihon.app/privacy/") },
-                )
-            }
-
-            item {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -177,19 +166,9 @@ fun AboutScreen() {
                     horizontalArrangement = Arrangement.Center,
                 ) {
                     LinkIcon(
-                        label = stringResource(MR.strings.website),
-                        icon = MaterialSymbols.Rounded.Public,
-                        url = "https://github.com/samir-araujo/bakami",
-                    )
-                    LinkIcon(
-                        label = "Discord",
-                        icon = SimpleIcons.Discord,
-                        url = Constants.URL_DISCORD,
-                    )
-                    LinkIcon(
                         label = "GitHub",
                         icon = SimpleIcons.Github,
-                        url = "https://github.com/samir-araujo",
+                        url = "https://github.com/samir-araujo/bakami",
                     )
                 }
             }

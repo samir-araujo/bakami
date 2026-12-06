@@ -29,6 +29,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - The series screen shows a large picture of the series at the top, like the library, and has a larger title with the author, status and source on one line, genres and scanlators as rounded buttons, a tag on unread chapters and a pink button to keep reading
 - Settings are grouped into general, storage and security, and other, with a search box at the top, and their titles use the new font
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
+- The About screen shows the Bakami logo above its name and links only to the project on GitHub
 
 ### Removed
 - The Support Us option in the More tab
