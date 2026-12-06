@@ -30,6 +30,14 @@
     <string name="library_continue_reading">Continue reading</string>
     <string name="history_chapter_finished">Finished</string>
     <string name="browse_global_search_hint">Search all sources…</string>
+    <string name="more_section_preferences">Preferences</string>
+    <string name="more_categories_summary">Organize your library into groups</string>
+    <string name="more_stats_summary">Reading time and chapters read</string>
+    <string name="more_data_storage_summary">Backups, restore and storage</string>
+    <string name="more_settings_summary">Appearance, reader, tracking and security</string>
+    <string name="more_support_summary">Help keep the project going</string>
+    <string name="more_about_summary">Version %s · Open source</string>
+    <string name="more_help_summary">Guides and answers to common questions</string>
     <string name="label_recent_updates">Updates</string>
     <string name="label_upcoming">Upcoming</string>
     <string name="label_recent_manga">History</string>

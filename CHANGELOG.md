@@ -25,6 +25,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Updates are grouped by day, with how many new chapters each day brought and the scanlator of each chapter, over the cover of the latest series updated
 - History shows the scanlator of each chapter and how far you got in it, over the cover of the series read last, with a search box above the list
 - Browse has a box to search all sources at the top, and each source a button for its latest releases
+- The More tab groups its options into downloads and preferences, with a short description under each one
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed
