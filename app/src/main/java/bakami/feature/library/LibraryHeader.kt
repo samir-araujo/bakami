@@ -48,7 +48,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import bakami.core.designsystem.components.GlassIconButton
 import bakami.core.designsystem.components.glass
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.rounded.Close
@@ -107,20 +106,22 @@ fun LibraryTopBar(
         }
         Spacer(Modifier.weight(1f))
         if (!showDiscover) {
-            GlassIconButton(
-                imageVector = MaterialSymbols.Rounded.FilterList,
-                contentDescription = stringResource(MR.strings.action_filter),
-                onClick = onClickFilter,
-                tint = if (hasActiveFilters) MaterialTheme.colorScheme.active else LocalContentColor.current,
-            )
-            Spacer(Modifier.width(4.dp))
+            IconButton(onClick = onClickFilter) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.FilterList,
+                    contentDescription = stringResource(MR.strings.action_filter),
+                    tint = if (hasActiveFilters) MaterialTheme.colorScheme.active else LocalContentColor.current,
+                )
+            }
+            Spacer(Modifier.width(8.dp))
             Box {
                 var expanded by remember { mutableStateOf(false) }
-                GlassIconButton(
-                    imageVector = MaterialSymbols.Rounded.MoreVert,
-                    contentDescription = stringResource(MR.strings.action_menu_overflow_description),
-                    onClick = { expanded = true },
-                )
+                IconButton(onClick = { expanded = true }) {
+                    Icon(
+                        imageVector = MaterialSymbols.Rounded.MoreVert,
+                        contentDescription = stringResource(MR.strings.action_menu_overflow_description),
+                    )
+                }
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                     listOf(
                         MR.strings.action_update_library to onClickGlobalUpdate,
