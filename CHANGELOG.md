@@ -26,6 +26,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - History shows the scanlator of each chapter and how far you got in it, over the cover of the series read last, with a search box above the list
 - Browse has a box to search all sources at the top, and each source a button for its latest releases
 - The More tab groups its options into downloads and preferences, with a short description under each one
+- The series screen has a larger title with the author, status and source on one line, genres and scanlators as rounded buttons, a tag on unread chapters and a pink button to keep reading
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed
