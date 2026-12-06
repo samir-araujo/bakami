@@ -28,6 +28,9 @@ object HistoryMapper {
         isFavorite: Boolean,
         coverLastModified: Instant?,
         chapterNumber: Double,
+        scanlator: String?,
+        chapterRead: Boolean,
+        lastPageRead: Int,
         readAt: Instant?,
         readDuration: Long,
     ): HistoryWithRelations = HistoryWithRelations(
@@ -36,6 +39,9 @@ object HistoryMapper {
         mangaId = mangaId,
         title = title,
         chapterNumber = chapterNumber,
+        scanlator = scanlator,
+        chapterRead = chapterRead,
+        lastPageRead = lastPageRead,
         readAt = readAt,
         readDuration = readDuration,
         coverData = MangaCover(
