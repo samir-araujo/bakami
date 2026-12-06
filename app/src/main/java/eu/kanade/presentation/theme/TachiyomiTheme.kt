@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import bakami.app.di.appGraph
 import bakami.core.designsystem.theme.BakamiColorScheme
+import bakami.core.designsystem.theme.BakamiTypography
 
 @Composable
 fun TachiyomiTheme(content: @Composable () -> Unit) {
@@ -32,6 +33,7 @@ private fun BaseTachiyomiTheme(
     val isDark = isSystemInDarkTheme()
     MaterialExpressiveTheme(
         colorScheme = BakamiColorScheme.get(isDark = isDark, isAmoled = isAmoled),
+        typography = BakamiTypography,
         content = content,
     )
 }

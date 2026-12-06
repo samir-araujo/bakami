@@ -1,0 +1,16 @@
+{
+  "uniqueId": "com.github.Omnibus-Type:Archivo",
+  "name": "Archivo",
+  "artifactVersion": "2.001",
+  "website": "https://github.com/Omnibus-Type/Archivo",
+  "description": "Typeface used for the app's titles. Copyright 2020 The Archivo Project Authors.",
+  "developers": [
+    {
+      "name": "The Archivo Project Authors",
+      "organisationUrl": "https://github.com/Omnibus-Type/Archivo"
+    }
+  ],
+  "licenses": [
+    "OFL-1.1"
+  ]
+}

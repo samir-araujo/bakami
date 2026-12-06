@@ -1,0 +1,16 @@
+{
+  "uniqueId": "com.github.vercel:geist-font",
+  "name": "Geist",
+  "artifactVersion": "1.800",
+  "website": "https://github.com/vercel/geist-font",
+  "description": "Typeface used for the app's text. Copyright 2024 The Geist Project Authors.",
+  "developers": [
+    {
+      "name": "The Geist Project Authors",
+      "organisationUrl": "https://github.com/vercel/geist-font"
+    }
+  ],
+  "licenses": [
+    "OFL-1.1"
+  ]
+}

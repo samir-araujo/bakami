@@ -201,6 +201,11 @@ baselineProfile {
     mergeIntoMain = true
 }
 
+aboutLibraries {
+    // Bundled fonts aren't Gradle dependencies, so their licences are listed here
+    collect.configPath = file("aboutlibraries")
+}
+
 dependencies {
     baselineProfile(projects.baselineProfile)
 

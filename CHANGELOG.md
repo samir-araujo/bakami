@@ -13,6 +13,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ## [Unreleased]
 ### Changed
 - New Bakami colours, in a dark theme with rose highlights and a matching light theme
+- New fonts: Archivo for titles and Geist for text
 
 ### Removed
 - The other colour themes, including the one that followed the wallpaper
