@@ -75,8 +75,13 @@ fun LibraryContent(
             },
             indicatorPadding = refreshIndicatorPadding,
         ) {
-            // Inside the refresh so the header comes back before a pull starts a refresh
+            val isPageEmpty = categories.getOrNull(pagerState.currentPage)
+                ?.let { getItemsForCategory(it).isEmpty() }
+                ?: true
+            // Inside the refresh so the header comes back before a pull starts a refresh. An empty page has nothing to
+            // scroll, so the header stays rather than sliding its search box under the top bar.
             CollapsingHeader(
+                collapsible = !isPageEmpty,
                 header = {
                     Column {
                         header()
