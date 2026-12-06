@@ -20,6 +20,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - New fonts: Archivo for titles and Geist for text
 - A cleaner bottom bar, where only the open tab stands out, in rose
 - Covers show as cards with the author and how far you've read, and this is now the default look
+- More of the app is translated into Brazilian Portuguese, including the MangaBaka import and the reader settings
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed

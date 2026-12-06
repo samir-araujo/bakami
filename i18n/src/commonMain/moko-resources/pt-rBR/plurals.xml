@@ -115,4 +115,24 @@
         <item quantity="many">%1$d atualizações falharam</item>
         <item quantity="other">%1$d atualizações falharam</item>
     </plurals>
+    <plurals name="auto_scroll_interval">
+        <item quantity="one">%1$d segundo por tela</item>
+        <item quantity="many">%1$d segundos por tela</item>
+        <item quantity="other">%1$d segundos por tela</item>
+    </plurals>
+    <plurals name="auto_flip_interval">
+        <item quantity="one">%1$d segundo por página</item>
+        <item quantity="many">%1$d segundos por página</item>
+        <item quantity="other">%1$d segundos por página</item>
+    </plurals>
+    <plurals name="mangaBakaImportScreen.toReview">
+        <item quantity="one">%1$d para revisar</item>
+        <item quantity="many">%1$d para revisar</item>
+        <item quantity="other">%1$d para revisar</item>
+    </plurals>
+    <plurals name="mangaBakaImportScreen.addedMany">
+        <item quantity="one">%1$d série adicionada à biblioteca</item>
+        <item quantity="many">%1$d séries adicionadas à biblioteca</item>
+        <item quantity="other">%1$d séries adicionadas à biblioteca</item>
+    </plurals>
 </resources>
