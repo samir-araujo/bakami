@@ -11,24 +11,18 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import bakami.icons.materialsymbols.MaterialSymbols
-import bakami.icons.materialsymbols.rounded.Check
+import bakami.core.designsystem.components.PillChip
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.SECONDARY_ALPHA
 import tachiyomi.presentation.core.components.material.padding
@@ -97,35 +91,15 @@ private fun ScanlatorSelector(
         state = listState,
         modifier = Modifier.selectableGroup(),
         contentPadding = PaddingValues(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(scanlators, key = { it }) { scanlator ->
-            val isSelected = scanlator == selectedScanlator
-            FilterChip(
-                selected = isSelected,
+            PillChip(
+                text = scanlator,
+                // Only one scanlator can be picked
+                selected = scanlator == selectedScanlator,
+                role = Role.RadioButton,
                 onClick = { onScanlatorSelected(scanlator) },
-                label = { Text(scanlator) },
-                // FilterChip announces itself as a checkbox, but only one scanlator can be picked
-                modifier = Modifier.clearAndSetSemantics {
-                    role = Role.RadioButton
-                    selected = isSelected
-                    contentDescription = scanlator
-                    onClick {
-                        onScanlatorSelected(scanlator)
-                        true
-                    }
-                },
-                leadingIcon = if (isSelected) {
-                    {
-                        Icon(
-                            imageVector = MaterialSymbols.Rounded.Check,
-                            contentDescription = null,
-                            modifier = Modifier.size(FilterChipDefaults.IconSize),
-                        )
-                    }
-                } else {
-                    null
-                },
             )
         }
     }

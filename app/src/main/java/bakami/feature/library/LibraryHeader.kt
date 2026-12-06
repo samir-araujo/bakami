@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import bakami.core.designsystem.components.PillChip
 import bakami.core.designsystem.components.glass
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.rounded.FilterList
@@ -236,9 +237,10 @@ fun LibraryFilterChips(
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        LibraryFilterChip(
+        PillChip(
             text = stringResource(MR.strings.all),
             selected = !hasActiveFilters,
+            role = Role.Checkbox,
             onClick = onClickAll,
         )
         listOf(
@@ -249,32 +251,12 @@ fun LibraryFilterChips(
         ).forEach { (title, preference) ->
             val state by preference.collectAsState()
             val selected = state == TriState.ENABLED_IS
-            LibraryFilterChip(
+            PillChip(
                 text = stringResource(title),
                 selected = selected,
+                role = Role.Checkbox,
                 onClick = { preference.set(if (selected) TriState.DISABLED else TriState.ENABLED_IS) },
             )
         }
     }
-}
-
-@Composable
-private fun LibraryFilterChip(
-    text: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    val shape = CircleShape
-    Text(
-        text = text,
-        modifier = Modifier
-            .clip(shape)
-            .then(if (selected) Modifier.background(MaterialTheme.colorScheme.primary, shape) else Modifier)
-            .selectable(selected = selected, role = Role.Checkbox, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        style = MaterialTheme.typography.labelMedium,
-        color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
-        overflow = TextOverflow.Clip,
-    )
 }
