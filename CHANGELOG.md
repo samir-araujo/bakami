@@ -30,6 +30,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Removed
 - The other colour themes, including the one that followed the wallpaper
 
+### Fixed
+- Global search starts on all sources when none is pinned, instead of finding nothing
+
 ## [v1.2.0] - 2026-12-05
 ### Added
 - A "Smart" library sort, like MangaBaka's "Magic" order: the series you last read come first, and the ones you've read to the end go last

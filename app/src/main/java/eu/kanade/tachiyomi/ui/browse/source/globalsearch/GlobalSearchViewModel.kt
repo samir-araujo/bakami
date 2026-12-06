@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.ui.browse.source.globalsearch
 
+import androidx.lifecycle.viewModelScope
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -10,6 +11,7 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
+import kotlinx.coroutines.launch
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.interactor.NetworkToLocalManga
 import tachiyomi.domain.source.service.SourceManager
@@ -43,12 +45,16 @@ class GlobalSearchViewModel(
 
     init {
         extensionFilter = initialExtensionFilter
-        if (initialQuery.isNotBlank() || !initialExtensionFilter.isNullOrBlank()) {
-            if (extensionFilter != null) {
-                // we're going to use custom extension filter instead
+        viewModelScope.launch {
+            // The extension filter replaces the pinned one, and pinned only, the default, finds nothing when no
+            // enabled source is pinned
+            val hasPinnedSource = getEnabledSources().isNotEmpty()
+            if (extensionFilter != null || !hasPinnedSource) {
                 setSourceFilter(SourceFilter.All)
             }
-            search()
+            if (initialQuery.isNotBlank() || !initialExtensionFilter.isNullOrBlank()) {
+                search()
+            }
         }
     }
 
