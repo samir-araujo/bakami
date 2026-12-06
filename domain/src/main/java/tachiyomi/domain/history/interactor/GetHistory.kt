@@ -15,6 +15,13 @@ class GetHistory(
         return repository.getHistoryByMangaId(mangaId)
     }
 
+    /** The history of the series' chapter read last. */
+    suspend fun awaitLastRead(mangaId: Long): History? {
+        return repository.getHistoryByMangaId(mangaId)
+            .filter { it.readAt != null }
+            .maxByOrNull { it.readAt!! }
+    }
+
     fun subscribe(query: String): Flow<List<HistoryWithRelations>> {
         return repository.getHistory(query)
     }

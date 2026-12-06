@@ -59,6 +59,8 @@ import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.chapter.interactor.GetBookmarkedChaptersByMangaId
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.chapter.service.keepScanlator
+import tachiyomi.domain.history.interactor.GetHistory
 import tachiyomi.domain.history.interactor.GetNextChapters
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.library.model.LibraryManga
@@ -85,6 +87,7 @@ class LibraryViewModel(
     private val getCategories: GetCategories,
     private val getTracksPerManga: GetTracksPerManga,
     private val getNextChapters: GetNextChapters,
+    private val getHistory: GetHistory,
     private val getChaptersByMangaId: GetChaptersByMangaId,
     private val getBookmarkedChaptersByMangaId: GetBookmarkedChaptersByMangaId,
     private val setReadStatus: SetReadStatus,
@@ -491,10 +494,16 @@ class LibraryViewModel(
             ?: getCategories.await(manga.id).mapTo(mutableSetOf()) { it.id }
     }
 
+    /** Returns the next unread chapter of the scanlator read last, like the series screen's resume button. */
     suspend fun getNextUnreadChapter(manga: Manga): Chapter? {
         val chapters = getChaptersByMangaId.await(manga.id, applyScanlatorFilter = true)
+        val lastReadChapterId = getHistory.awaitLastRead(manga.id)?.chapterId
+        val lastReadChapter = chapters.find { it.id == lastReadChapterId }
         return withContext(Dispatchers.Default) {
-            chapters.getNextUnread(manga, preferences.downloadedOnly.get(), downloadManager)
+            val readingChapters = lastReadChapter
+                ?.let { chapters.sortedBy(Chapter::chapterNumber).keepScanlator(it.scanlator) }
+                ?: chapters
+            readingChapters.getNextUnread(manga, preferences.downloadedOnly.get(), downloadManager)
         }
     }
 

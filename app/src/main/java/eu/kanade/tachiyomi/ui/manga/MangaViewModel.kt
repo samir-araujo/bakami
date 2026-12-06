@@ -1105,10 +1105,7 @@ class MangaViewModel(
     }
 
     private suspend fun lastReadScanlator(chapters: List<Chapter>): String? {
-        val lastReadChapterId = getHistory.await(mangaId)
-            .filter { it.readAt != null }
-            .maxByOrNull { it.readAt!! }
-            ?.chapterId
+        val lastReadChapterId = getHistory.awaitLastRead(mangaId)?.chapterId
         return chapters.find { it.id == lastReadChapterId }?.scanlator
     }
 
