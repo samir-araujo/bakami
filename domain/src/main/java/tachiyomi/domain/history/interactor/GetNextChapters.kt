@@ -4,6 +4,7 @@ import dev.zacsweers.metro.Inject
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.service.getChapterSort
+import tachiyomi.domain.chapter.service.removeDuplicates
 import tachiyomi.domain.history.repository.HistoryRepository
 import tachiyomi.domain.manga.interactor.GetManga
 import kotlin.math.max
@@ -37,7 +38,11 @@ class GetNextChapters(
         fromChapterId: Long,
         onlyUnread: Boolean = true,
     ): List<Chapter> {
-        val chapters = await(mangaId, onlyUnread)
+        val allChapters = await(mangaId, onlyUnread = false)
+        val fromChapter = allChapters.find { it.id == fromChapterId }
+        // Stays with the scanlator being read, rather than moving to another one's copy of the same chapter
+        val oneScanlator = fromChapter?.let { allChapters.removeDuplicates(it) } ?: allChapters
+        val chapters = if (onlyUnread) oneScanlator.filterNot { it.read } else oneScanlator
         val currChapterIndex = chapters.indexOfFirst { it.id == fromChapterId }
         val nextChapters = chapters.subList(max(0, currChapterIndex), chapters.size)
 
@@ -48,7 +53,6 @@ class GetNextChapters(
         // The "next chapter" is either:
         // - The current chapter if it isn't completely read
         // - The chapters after the current chapter if the current one is completely read
-        val fromChapter = chapters.getOrNull(currChapterIndex)
         return if (fromChapter != null && !fromChapter.read) {
             nextChapters
         } else {

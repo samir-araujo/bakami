@@ -37,6 +37,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Fixed
 - Global search starts on all sources when none is pinned, instead of finding nothing
 - Finishing a chapter goes on to the next one, rather than to a side story with the same number
+- Resume keeps to the scanlator you're reading, rather than jumping to another one's copy of the chapter
 
 ## [v1.2.0] - 2026-12-05
 ### Added

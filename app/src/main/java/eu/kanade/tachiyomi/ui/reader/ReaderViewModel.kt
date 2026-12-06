@@ -581,13 +581,7 @@ class ReaderViewModel(
             )
             if (!isNextChapterDownloaded) return@launch
 
-            val chaptersToDownload = getNextChapters.await(manga.id, nextChapter.id).run {
-                if (readerPreferences.skipDupe.get()) {
-                    removeDuplicates(nextChapter)
-                } else {
-                    this
-                }
-            }.take(downloadAheadAmount)
+            val chaptersToDownload = getNextChapters.await(manga.id, nextChapter.id).take(downloadAheadAmount)
 
             downloadManager.downloadChapters(
                 manga,

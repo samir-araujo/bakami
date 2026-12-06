@@ -666,11 +666,11 @@ class MangaViewModel(
     }
 
     /**
-     * Returns the next unread chapter or null if everything is read.
+     * Returns the next unread chapter of the selected scanlator, or null if everything is read.
      */
     fun getNextUnreadChapter(): Chapter? {
         val successState = successState ?: return null
-        return successState.chapters.getNextUnread(successState.manga, successState.downloadedOnly)
+        return successState.processedChapters.getNextUnread(successState.manga, successState.downloadedOnly)
     }
 
     private fun getUnreadChapters(): List<Chapter> {
