@@ -23,7 +23,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - More of the app is translated into Brazilian Portuguese, including the MangaBaka import and the reader settings
 - The download button on chapters is a simpler arrow, and downloaded chapters show a green tick
 - Updates are grouped by day, with how many new chapters each day brought and the scanlator of each chapter, over the cover of the latest series updated
-- History shows the scanlator of each chapter and how far you got in it, over the cover of the series read last, with a search box above the list; hold an entry to remove it
+- History shows the scanlator of each chapter and how far you got in it, over the cover of the series read last, with a search box above the list
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed

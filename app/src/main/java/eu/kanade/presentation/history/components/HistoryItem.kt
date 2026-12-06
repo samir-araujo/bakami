@@ -2,7 +2,6 @@ package eu.kanade.presentation.history.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,8 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -32,6 +29,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import bakami.core.designsystem.components.bottomDivider
 import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.Delete
 import bakami.icons.materialsymbols.rounded.Favorite
 import bakami.icons.materialsymbols.roundedfilled.PlayArrow
 import eu.kanade.presentation.manga.components.MangaCover
@@ -44,7 +42,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** A series read recently, with the chapter read last. A long press offers to remove it from the history. */
+/** A series read recently, with the chapter read last. */
 @Composable
 fun HistoryItem(
     history: HistoryWithRelations,
@@ -56,7 +54,6 @@ fun HistoryItem(
     onClickFavorite: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = LocalHapticFeedback.current
     val readAt = remember(timeFormatter, history.readAt) {
         history.readAt?.toTimestampString(timeFormatter)
     }
@@ -70,13 +67,7 @@ fun HistoryItem(
 
     Row(
         modifier = modifier
-            .combinedClickable(
-                onClick = onClickResume,
-                onLongClick = {
-                    onClickDelete()
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                },
-            )
+            .clickable(onClick = onClickResume)
             .then(if (isLastOfDay) Modifier else Modifier.bottomDivider())
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -126,6 +117,14 @@ fun HistoryItem(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+
+        IconButton(onClick = onClickDelete) {
+            Icon(
+                imageVector = MaterialSymbols.Rounded.Delete,
+                contentDescription = stringResource(MR.strings.action_delete),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
 
         Box(
