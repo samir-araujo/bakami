@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
@@ -25,8 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -34,6 +31,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import bakami.core.designsystem.components.SectionHeader
+import bakami.core.designsystem.components.bottomDivider
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.roundedfilled.Bookmark
 import bakami.icons.materialsymbols.roundedfilled.Circle
@@ -45,7 +44,6 @@ import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.ui.updates.UpdatesItem
-import kotlinx.datetime.LocalDate
 import tachiyomi.domain.updates.model.UpdatesWithRelations
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
@@ -106,9 +104,11 @@ internal fun LazyListScope.updatesUiItems(
     ) { item ->
         when (item) {
             is UpdatesUiModel.Header -> {
-                UpdatesDayHeader(
-                    date = item.date,
-                    unreadCount = item.unreadCount,
+                SectionHeader(
+                    title = relativeDateText(item.date),
+                    note = item.unreadCount
+                        .takeIf { it > 0 }
+                        ?.let { pluralStringResource(MR.plurals.updates_new_chapters, it, it) },
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -144,33 +144,6 @@ internal fun LazyListScope.updatesUiItems(
                     downloadProgressProvider = updatesItem.downloadProgressProvider,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun UpdatesDayHeader(
-    date: LocalDate,
-    unreadCount: Int,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = relativeDateText(date),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
-        )
-        if (unreadCount > 0) {
-            Text(
-                text = pluralStringResource(MR.plurals.updates_new_chapters, unreadCount, unreadCount),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
@@ -281,17 +254,5 @@ private fun UpdatesUiItem(
             downloadProgressProvider = downloadProgressProvider,
             onClick = { onDownloadChapter?.invoke(it) },
         )
-    }
-}
-
-/** A hairline under a row, inset like its content. */
-@Composable
-private fun Modifier.bottomDivider(): Modifier {
-    val color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-    return drawBehind {
-        val stroke = 1.dp.toPx()
-        val inset = 16.dp.toPx()
-        val y = size.height - stroke / 2
-        drawLine(color, Offset(inset, y), Offset(size.width - inset, y), stroke)
     }
 }
