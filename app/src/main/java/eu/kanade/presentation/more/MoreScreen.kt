@@ -33,6 +33,7 @@ import bakami.icons.materialsymbols.rounded.QueryStats
 import bakami.icons.materialsymbols.rounded.Settings
 import bakami.icons.materialsymbols.rounded.Storage
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.ui.more.DownloadQueueState
 import tachiyomi.core.common.Constants
@@ -62,7 +63,7 @@ fun MoreScreen(
         topBar = { AppBar(title = stringResource(MR.strings.label_more)) },
     ) { contentPadding ->
         ScrollbarLazyColumn(contentPadding = contentPadding) {
-            item { GroupLabel(stringResource(MR.strings.pref_category_downloads)) }
+            item { PreferenceGroupHeader(stringResource(MR.strings.pref_category_downloads)) }
             item {
                 SwitchItem(
                     title = stringResource(MR.strings.label_downloaded_only),
@@ -112,7 +113,7 @@ fun MoreScreen(
                 )
             }
 
-            item { GroupLabel(stringResource(MR.strings.more_section_preferences)) }
+            item { PreferenceGroupHeader(stringResource(MR.strings.more_section_preferences)) }
             item {
                 LinkItem(
                     title = stringResource(MR.strings.categories),
@@ -164,17 +165,6 @@ fun MoreScreen(
             }
         }
     }
-}
-
-@Composable
-private fun GroupLabel(text: String) {
-    Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 4.dp),
-    )
 }
 
 @Composable
