@@ -36,6 +36,7 @@ import androidx.compose.ui.util.fastAll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
+import bakami.core.designsystem.components.SearchField
 import bakami.core.navigation.CategoryRoute
 import bakami.core.navigation.GlobalSearchRoute
 import bakami.core.navigation.LocalNavigator
@@ -45,7 +46,6 @@ import bakami.feature.discover.DiscoverContent
 import bakami.feature.library.ContinueReadingHero
 import bakami.feature.library.ContinueReadingViewModel
 import bakami.feature.library.LibraryFilterChips
-import bakami.feature.library.LibrarySearchField
 import bakami.feature.library.LibraryTopBar
 import bakami.feature.library.LibraryTopBarHeight
 import bakami.icons.materialsymbols.MaterialSymbols
@@ -243,7 +243,7 @@ fun LibraryTab() {
                                     Spacer(Modifier.height(topBarBottom))
                                 }
                                 if (!state.selectionMode) {
-                                    LibrarySearchField(
+                                    SearchField(
                                         query = state.searchQuery,
                                         onQueryChange = viewModel::search,
                                         modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
