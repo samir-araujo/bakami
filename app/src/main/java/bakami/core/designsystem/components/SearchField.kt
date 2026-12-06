@@ -35,6 +35,8 @@ fun SearchField(
     query: String?,
     onQueryChange: (String?) -> Unit,
     modifier: Modifier = Modifier,
+    placeholder: String = stringResource(MR.strings.action_search_hint),
+    onSearch: () -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
     BasicTextField(
@@ -44,7 +46,12 @@ fun SearchField(
         textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                onSearch()
+                focusManager.clearFocus()
+            },
+        ),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         decorationBox = { innerTextField ->
             Row(
@@ -66,7 +73,7 @@ fun SearchField(
                 Box(Modifier.weight(1f)) {
                     if (query.isNullOrEmpty()) {
                         Text(
-                            text = stringResource(MR.strings.action_search_hint),
+                            text = placeholder,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
