@@ -248,6 +248,6 @@ private fun UpdatesBottomBar(
 }
 
 sealed interface UpdatesUiModel {
-    data class Header(val date: LocalDate) : UpdatesUiModel
-    data class Item(val item: UpdatesItem) : UpdatesUiModel
+    data class Header(val date: LocalDate, val unreadCount: Int) : UpdatesUiModel
+    data class Item(val item: UpdatesItem, val isLastOfDay: Boolean) : UpdatesUiModel
 }

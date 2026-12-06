@@ -135,4 +135,9 @@
         <item quantity="many">%1$d séries adicionadas à biblioteca</item>
         <item quantity="other">%1$d séries adicionadas à biblioteca</item>
     </plurals>
+    <plurals name="updates_new_chapters">
+        <item quantity="one">%d novo</item>
+        <item quantity="many">%d novos</item>
+        <item quantity="other">%d novos</item>
+    </plurals>
 </resources>

@@ -16,7 +16,6 @@ import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.core.preference.asState
 import eu.kanade.core.util.addOrRemove
-import eu.kanade.core.util.insertSeparators
 import eu.kanade.domain.chapter.interactor.SetReadStatus
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.updates.UpdatesUiModel
@@ -507,15 +506,13 @@ class UpdatesViewModel(
 
         fun getUiModel(): List<UpdatesUiModel> {
             return items
-                .map { UpdatesUiModel.Item(it) }
-                .insertSeparators { before, after ->
-                    val beforeDate = before?.item?.update?.dateFetch?.toLocalDate()
-                    val afterDate = after?.item?.update?.dateFetch?.toLocalDate()
-                    when {
-                        beforeDate != afterDate && afterDate != null -> UpdatesUiModel.Header(afterDate)
-                        // Return null to avoid adding a separator between two items.
-                        else -> null
+                .groupBy { it.update.dateFetch.toLocalDate() }
+                .flatMap { (date, dayItems) ->
+                    val header = UpdatesUiModel.Header(date = date, unreadCount = dayItems.count { !it.update.read })
+                    val rows = dayItems.mapIndexed { index, item ->
+                        UpdatesUiModel.Item(item = item, isLastOfDay = index == dayItems.lastIndex)
                     }
+                    listOf(header) + rows
                 }
         }
     }
