@@ -23,18 +23,12 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,10 +46,11 @@ import bakami.core.designsystem.components.glass
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.rounded.Close
 import bakami.icons.materialsymbols.rounded.FilterList
-import bakami.icons.materialsymbols.rounded.MoreVert
 import bakami.icons.materialsymbols.rounded.Search
 import bakami.icons.materialsymbols.roundedfilled.PlayArrow
 import coil3.compose.AsyncImage
+import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.util.relativeTimeSpanString
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.library.service.LibraryPreferences
@@ -65,8 +60,8 @@ import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.theme.active
 import tachiyomi.presentation.core.util.collectAsState
 
-/** Height of the floating top bar, below the status bar. */
-val LibraryTopBarHeight = 56.dp
+/** Height of the floating top bar, below the status bar. Matches the Material top app bar, so the actions sit where the series screen has them. */
+val LibraryTopBarHeight = 64.dp
 
 @Composable
 fun LibraryTopBar(
@@ -83,7 +78,7 @@ fun LibraryTopBar(
         modifier = modifier
             .fillMaxWidth()
             .height(LibraryTopBarHeight)
-            .padding(horizontal = 16.dp),
+            .padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
@@ -106,37 +101,30 @@ fun LibraryTopBar(
         }
         Spacer(Modifier.weight(1f))
         if (!showDiscover) {
-            IconButton(onClick = onClickFilter) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.FilterList,
-                    contentDescription = stringResource(MR.strings.action_filter),
-                    tint = if (hasActiveFilters) MaterialTheme.colorScheme.active else LocalContentColor.current,
+            // Its own row, as in a top app bar, so the overflow menu opens under the button
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AppBarActions(
+                    actions = listOf(
+                        AppBar.Action(
+                            title = stringResource(MR.strings.action_filter),
+                            icon = MaterialSymbols.Rounded.FilterList,
+                            iconTint = if (hasActiveFilters) MaterialTheme.colorScheme.active else null,
+                            onClick = onClickFilter,
+                        ),
+                        AppBar.OverflowAction(
+                            title = stringResource(MR.strings.action_update_library),
+                            onClick = onClickGlobalUpdate,
+                        ),
+                        AppBar.OverflowAction(
+                            title = stringResource(MR.strings.action_update_category),
+                            onClick = onClickRefresh,
+                        ),
+                        AppBar.OverflowAction(
+                            title = stringResource(MR.strings.action_open_random_manga),
+                            onClick = onClickOpenRandomManga,
+                        ),
+                    ),
                 )
-            }
-            Spacer(Modifier.width(8.dp))
-            Box {
-                var expanded by remember { mutableStateOf(false) }
-                IconButton(onClick = { expanded = true }) {
-                    Icon(
-                        imageVector = MaterialSymbols.Rounded.MoreVert,
-                        contentDescription = stringResource(MR.strings.action_menu_overflow_description),
-                    )
-                }
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    listOf(
-                        MR.strings.action_update_library to onClickGlobalUpdate,
-                        MR.strings.action_update_category to onClickRefresh,
-                        MR.strings.action_open_random_manga to onClickOpenRandomManga,
-                    ).forEach { (title, onClick) ->
-                        DropdownMenuItem(
-                            text = { Text(stringResource(title)) },
-                            onClick = {
-                                expanded = false
-                                onClick()
-                            },
-                        )
-                    }
-                }
             }
         }
     }
