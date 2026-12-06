@@ -30,10 +30,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import bakami.icons.custommaterialsymbols.CustomMaterialSymbols
 import bakami.icons.custommaterialsymbols.rounded.DownloadArrow
-import bakami.icons.custommaterialsymbols.rounded.DownloadCircle
 import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.CheckCircle
+import bakami.icons.materialsymbols.rounded.Download
 import bakami.icons.materialsymbols.rounded.Error
-import bakami.icons.materialsymbols.roundedfilled.CheckCircle
 import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.tachiyomi.data.download.model.Download
 import tachiyomi.i18n.MR
@@ -101,7 +101,7 @@ private fun NotDownloadedIndicator(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = CustomMaterialSymbols.Rounded.DownloadCircle,
+            imageVector = MaterialSymbols.Rounded.Download,
             contentDescription = stringResource(MR.strings.manga_download),
             modifier = Modifier.size(IndicatorSize),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -207,10 +207,10 @@ private fun DownloadedIndicator(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = MaterialSymbols.RoundedFilled.CheckCircle,
+            imageVector = MaterialSymbols.Rounded.CheckCircle,
             contentDescription = null,
             modifier = Modifier.size(IndicatorSize),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = MaterialTheme.colorScheme.tertiary,
         )
         DropdownMenu(expanded = isMenuExpanded, onDismissRequest = { isMenuExpanded = false }) {
             DropdownMenuItem(
