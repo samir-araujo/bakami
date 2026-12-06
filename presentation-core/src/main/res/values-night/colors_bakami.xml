@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mirrors BakamiColorScheme for the few screens still drawn with views -->
+<resources>
+    <color name="bakami_primary">#FF4571</color>
+    <color name="bakami_onPrimary">#FFFFFF</color>
+    <color name="bakami_primaryContainer">#461921</color>
+    <color name="bakami_onPrimaryContainer">#FFD9DF</color>
+    <color name="bakami_inversePrimary">#C8144A</color>
+    <color name="bakami_secondary">#FF4571</color>
+    <color name="bakami_onSecondary">#FFFFFF</color>
+    <color name="bakami_secondaryContainer">#461921</color>
+    <color name="bakami_onSecondaryContainer">#FFD9DF</color>
+    <color name="bakami_tertiary">#61DF84</color>
+    <color name="bakami_onTertiary">#060606</color>
+    <color name="bakami_tertiaryContainer">#16391F</color>
+    <color name="bakami_onTertiaryContainer">#B4F5C4</color>
+    <color name="bakami_background">#060606</color>
+    <color name="bakami_onBackground">#FAF7F7</color>
+    <color name="bakami_surface">#060606</color>
+    <color name="bakami_onSurface">#FAF7F7</color>
+    <color name="bakami_surfaceVariant">#232020</color>
+    <color name="bakami_onSurfaceVariant">#B2ACAD</color>
+    <color name="bakami_surfaceTint">#FF4571</color>
+    <color name="bakami_inverseSurface">#FAF7F7</color>
+    <color name="bakami_inverseOnSurface">#1B1919</color>
+    <color name="bakami_error">#FF676F</color>
+    <color name="bakami_onError">#060606</color>
+    <color name="bakami_errorContainer">#5C1418</color>
+    <color name="bakami_onErrorContainer">#FFDAD8</color>
+    <color name="bakami_outline">#7D7576</color>
+    <color name="bakami_outlineVariant">#2D2929</color>
+    <color name="bakami_surfaceContainerLowest">#0E0D0D</color>
+    <color name="bakami_surfaceContainerLow">#141212</color>
+    <color name="bakami_surfaceContainer">#1B1919</color>
+    <color name="bakami_surfaceContainerHigh">#232020</color>
+    <color name="bakami_surfaceContainerHighest">#2D2929</color>
+</resources>
