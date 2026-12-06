@@ -12,7 +12,6 @@ import bakami.core.navigation.CategoryRoute
 import bakami.core.navigation.DownloadQueueRoute
 import bakami.core.navigation.LocalNavigator
 import bakami.core.navigation.StatsRoute
-import bakami.core.navigation.SupportUsRoute
 import bakami.presentation.core.util.isTabletUi
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
@@ -52,7 +51,6 @@ fun MoreTab() {
             navigator.openSettings(SettingsDataScreen, isTabletUi)
         },
         onClickSettings = { navigator.openSettings(twoPane = isTabletUi) },
-        onClickSupport = { navigator.push(SupportUsRoute) },
         onClickAbout = { navigator.openSettings(AboutRoute, isTabletUi) },
     )
 

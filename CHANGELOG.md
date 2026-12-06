@@ -29,6 +29,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed
+- The Support Us option in the More tab
 - The other colour themes, including the one that followed the wallpaper
 
 ### Fixed

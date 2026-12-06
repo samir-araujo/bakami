@@ -32,7 +32,6 @@ import bakami.icons.materialsymbols.rounded.KeyboardArrowRight
 import bakami.icons.materialsymbols.rounded.QueryStats
 import bakami.icons.materialsymbols.rounded.Settings
 import bakami.icons.materialsymbols.rounded.Storage
-import bakami.icons.materialsymbols.roundedfilled.VolunteerActivism
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.ui.more.DownloadQueueState
@@ -55,7 +54,6 @@ fun MoreScreen(
     onClickStats: () -> Unit,
     onClickDataAndStorage: () -> Unit,
     onClickSettings: () -> Unit,
-    onClickSupport: () -> Unit,
     onClickAbout: () -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
@@ -145,14 +143,6 @@ fun MoreScreen(
                     subtitle = stringResource(MR.strings.more_settings_summary),
                     icon = MaterialSymbols.Rounded.Settings,
                     onClick = onClickSettings,
-                )
-            }
-            item {
-                LinkItem(
-                    title = stringResource(MR.strings.label_support_us),
-                    subtitle = stringResource(MR.strings.more_support_summary),
-                    icon = MaterialSymbols.RoundedFilled.VolunteerActivism,
-                    onClick = onClickSupport,
                 )
             }
             item {
