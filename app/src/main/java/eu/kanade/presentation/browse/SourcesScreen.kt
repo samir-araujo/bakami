@@ -82,7 +82,10 @@ fun SourcesScreen(
                         query = globalSearchQuery,
                         onQueryChange = { globalSearchQuery = it },
                         placeholder = stringResource(MR.strings.browse_global_search_hint),
-                        onSearch = { onGlobalSearch(globalSearchQuery.orEmpty()) },
+                        onSearch = {
+                            onGlobalSearch(globalSearchQuery.orEmpty())
+                            globalSearchQuery = null
+                        },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
