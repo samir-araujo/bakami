@@ -1,7 +1,9 @@
 package eu.kanade.presentation.updates
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,8 +19,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
+import bakami.core.designsystem.components.CoverBackdrop
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.rounded.CalendarMonth
 import bakami.icons.materialsymbols.rounded.FilterList
@@ -70,80 +74,91 @@ fun UpdateScreen(
 
     val scope = rememberCoroutineScope()
 
-    Scaffold(
-        topBar = { scrollBehavior ->
-            UpdatesAppBar(
-                onCalendarClicked = { onCalendarClicked() },
-                onUpdateLibrary = { scope.launch { val _ = onUpdateLibrary() } },
-                onFilterClicked = { onFilterClicked() },
-                hasFilters = hasActiveFilters,
-                actionModeCounter = state.selected.size,
-                onSelectAll = { onSelectAll(true) },
-                onInvertSelection = { onInvertSelection() },
-                onCancelActionMode = { onSelectAll(false) },
-                scrollBehavior = scrollBehavior,
+    Box {
+        state.items.firstOrNull()?.let { latest ->
+            CoverBackdrop(
+                model = latest.update.coverData,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.5f),
             )
-        },
-        bottomBar = {
-            UpdatesBottomBar(
-                selected = state.selected,
-                onDownloadChapter = onDownloadChapter,
-                onMultiBookmarkClicked = onMultiBookmarkClicked,
-                onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
-                onMultiDeleteClicked = onMultiDeleteClicked,
-            )
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-    ) { contentPadding ->
-        when {
-            state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
-            else -> {
-                var isRefreshing by remember { mutableStateOf(false) }
+        }
+        Scaffold(
+            containerColor = Color.Transparent,
+            topBar = { scrollBehavior ->
+                UpdatesAppBar(
+                    onCalendarClicked = { onCalendarClicked() },
+                    onUpdateLibrary = { scope.launch { val _ = onUpdateLibrary() } },
+                    onFilterClicked = { onFilterClicked() },
+                    hasFilters = hasActiveFilters,
+                    actionModeCounter = state.selected.size,
+                    onSelectAll = { onSelectAll(true) },
+                    onInvertSelection = { onInvertSelection() },
+                    onCancelActionMode = { onSelectAll(false) },
+                    scrollBehavior = scrollBehavior,
+                )
+            },
+            bottomBar = {
+                UpdatesBottomBar(
+                    selected = state.selected,
+                    onDownloadChapter = onDownloadChapter,
+                    onMultiBookmarkClicked = onMultiBookmarkClicked,
+                    onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
+                    onMultiDeleteClicked = onMultiDeleteClicked,
+                )
+            },
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        ) { contentPadding ->
+            when {
+                state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+                else -> {
+                    var isRefreshing by remember { mutableStateOf(false) }
 
-                PullRefresh(
-                    refreshing = isRefreshing,
-                    onRefresh = {
-                        scope.launch {
-                            if (!onUpdateLibrary()) return@launch
-                            // Fake refresh status but hide it after a second as it's a long running task
-                            isRefreshing = true
-                            delay(1.seconds)
-                            isRefreshing = false
-                        }
-                    },
-                    enabled = !state.selectionMode,
-                    indicatorPadding = contentPadding,
-                ) {
-                    if (state.items.isEmpty()) {
-                        Column(
-                            modifier = Modifier
-                                .padding(contentPadding)
-                                .fillMaxSize(),
-                        ) {
-                            UpdatesLastUpdatedHeader(lastUpdated = lastUpdated)
-                            EmptyScreen(
-                                stringRes = if (hasActiveFilters) {
-                                    MR.strings.error_no_match
-                                } else {
-                                    MR.strings.information_no_recent
-                                },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    } else {
-                        FastScrollLazyColumn(
-                            contentPadding = contentPadding,
-                        ) {
-                            updatesLastUpdatedItem(lastUpdated)
+                    PullRefresh(
+                        refreshing = isRefreshing,
+                        onRefresh = {
+                            scope.launch {
+                                if (!onUpdateLibrary()) return@launch
+                                // Fake refresh status but hide it after a second as it's a long running task
+                                isRefreshing = true
+                                delay(1.seconds)
+                                isRefreshing = false
+                            }
+                        },
+                        enabled = !state.selectionMode,
+                        indicatorPadding = contentPadding,
+                    ) {
+                        if (state.items.isEmpty()) {
+                            Column(
+                                modifier = Modifier
+                                    .padding(contentPadding)
+                                    .fillMaxSize(),
+                            ) {
+                                UpdatesLastUpdatedHeader(lastUpdated = lastUpdated)
+                                EmptyScreen(
+                                    stringRes = if (hasActiveFilters) {
+                                        MR.strings.error_no_match
+                                    } else {
+                                        MR.strings.information_no_recent
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        } else {
+                            FastScrollLazyColumn(
+                                contentPadding = contentPadding,
+                            ) {
+                                updatesLastUpdatedItem(lastUpdated)
 
-                            updatesUiItems(
-                                uiModels = state.getUiModel(),
-                                selectionMode = state.selectionMode,
-                                onUpdateSelected = onUpdateSelected,
-                                onClickCover = onClickCover,
-                                onClickUpdate = onOpenChapter,
-                                onDownloadChapter = onDownloadChapter,
-                            )
+                                updatesUiItems(
+                                    uiModels = state.getUiModel(),
+                                    selectionMode = state.selectionMode,
+                                    onUpdateSelected = onUpdateSelected,
+                                    onClickCover = onClickCover,
+                                    onClickUpdate = onOpenChapter,
+                                    onDownloadChapter = onDownloadChapter,
+                                )
+                            }
                         }
                     }
                 }
@@ -169,6 +184,8 @@ private fun UpdatesAppBar(
     AppBar(
         modifier = modifier,
         title = stringResource(MR.strings.label_recent_updates),
+        // Shows the cover behind it, except in selection mode, which keeps its tint
+        backgroundColor = Color.Transparent.takeIf { actionModeCounter == 0 },
         actions = {
             AppBarActions(
                 listOf(

@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -30,7 +32,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import bakami.core.designsystem.components.listCardRow
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.roundedfilled.Bookmark
 import bakami.icons.materialsymbols.roundedfilled.Circle
@@ -191,8 +192,6 @@ private fun UpdatesUiItem(
 
     Row(
         modifier = modifier
-            .padding(horizontal = 16.dp)
-            .listCardRow(isLast = isLastOfDay)
             .selectedBackground(selected)
             .combinedClickable(
                 onClick = onClick,
@@ -201,7 +200,8 @@ private fun UpdatesUiItem(
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 },
             )
-            .padding(12.dp),
+            .then(if (isLastOfDay) Modifier else Modifier.bottomDivider())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -276,5 +276,17 @@ private fun UpdatesUiItem(
             downloadProgressProvider = downloadProgressProvider,
             onClick = { onDownloadChapter?.invoke(it) },
         )
+    }
+}
+
+/** A hairline under a row, inset like its content. */
+@Composable
+private fun Modifier.bottomDivider(): Modifier {
+    val color = MaterialTheme.colorScheme.outlineVariant
+    return drawBehind {
+        val stroke = 1.dp.toPx()
+        val inset = 16.dp.toPx()
+        val y = size.height - stroke / 2
+        drawLine(color, Offset(inset, y), Offset(size.width - inset, y), stroke)
     }
 }

@@ -22,7 +22,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Covers show as cards with the author and how far you've read, and this is now the default look
 - More of the app is translated into Brazilian Portuguese, including the MangaBaka import and the reader settings
 - The download button on chapters is a simpler arrow, and downloaded chapters show a green tick
-- Updates are grouped by day in cards that say how many new chapters each day brought, with the scanlator of each chapter
+- Updates are grouped by day, with how many new chapters each day brought and the scanlator of each chapter, over the cover of the latest series updated
 - The library's search box sits above the covers, and the Library and Discover switch and the buttons at the top float over the pictures
 
 ### Removed
