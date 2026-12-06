@@ -111,6 +111,7 @@ class HistoryviewModelStateProvider : PreviewParameterProvider<HistoryViewModel.
                         ),
                     ),
                 ),
+                isLastOfDay = false,
             )
     }
 }
