@@ -13,7 +13,8 @@ fun List<Chapter>.countWholeChapters(): Int = distinctBy { it.wholeNumber() }.si
 
 /**
  * Returns the chapters of [currentChapter]'s scanlator, with each chapter it lacks taken from another
- * scanlator, so reading moves on to whoever has the next chapter. Expects the list sorted ascending.
+ * scanlator, so reading moves on to whoever has the next chapter. Expects the list sorted ascending, and keeps
+ * its order.
  */
 fun List<Chapter>.removeDuplicates(currentChapter: Chapter): List<Chapter> {
     val groups = groupBy { it.wholeNumber() }.values.toList()
@@ -23,16 +24,25 @@ fun List<Chapter>.removeDuplicates(currentChapter: Chapter): List<Chapter> {
 
     val earlier = groups.subList(0, splitAt).asReversed().keepOneScanlator(chosen).asReversed()
     val fromCurrent = groups.subList(splitAt, groups.size).keepOneScanlator(chosen)
-    return (earlier + fromCurrent).flatten()
+    return keepOnly(earlier + fromCurrent)
 }
 
 /**
  * Returns [scanlator]'s chapters, with each chapter it lacks taken from another scanlator. Expects the list sorted
- * ascending.
+ * ascending, and keeps its order.
  */
 fun List<Chapter>.keepScanlator(scanlator: String?): List<Chapter> {
     val groups = groupBy { it.wholeNumber() }.values.toList()
-    return groups.keepOneScanlator(scanlator).flatten()
+    return keepOnly(groups.keepOneScanlator(scanlator))
+}
+
+/**
+ * Grouping moves chapters that share a number but aren't next to each other, like Chapter 1 and a Side Story 1 listed
+ * after the last chapter, so the kept ones are taken back in this list's order.
+ */
+private fun List<Chapter>.keepOnly(groups: List<List<Chapter>>): List<Chapter> {
+    val keptIds = groups.flatten().mapTo(HashSet()) { it.id }
+    return filter { it.id in keptIds }
 }
 
 /** Walking away from the current chapter, stays on the last fallback scanlator until [chosen] has chapters again. */

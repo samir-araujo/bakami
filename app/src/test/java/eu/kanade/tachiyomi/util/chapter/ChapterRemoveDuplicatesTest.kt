@@ -52,6 +52,19 @@ class ChapterRemoveDuplicatesTest {
     }
 
     @Test
+    fun `keeps side stories that share a chapter's number after the chapters`() {
+        val inSourceOrder = listOf(
+            chapter(1.0, "Fleur"),
+            chapter(2.0, "Fleur"),
+            chapter(1.0, "Fleur").copy(name = "Side Story 1"),
+            chapter(2.0, "Fleur").copy(name = "Side Story 2"),
+        )
+
+        inSourceOrder.removeDuplicates(inSourceOrder.first()) shouldBe inSourceOrder
+        inSourceOrder.keepScanlator("Fleur") shouldBe inSourceOrder
+    }
+
+    @Test
     fun `counts parts and copies of a chapter once`() {
         chapters.countWholeChapters() shouldBe 5
     }
