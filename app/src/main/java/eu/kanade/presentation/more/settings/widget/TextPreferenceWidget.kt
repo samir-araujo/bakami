@@ -2,6 +2,7 @@ package eu.kanade.presentation.more.settings.widget
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -11,7 +12,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import bakami.icons.materialsymbols.MaterialSymbols
+import bakami.icons.materialsymbols.rounded.KeyboardArrowRight
 import bakami.icons.materialsymbols.rounded.Preview
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import tachiyomi.presentation.core.util.secondaryItemAlpha
@@ -58,6 +61,17 @@ fun TextPreferenceWidget(
         onClick = onPreferenceClick,
         widget = widget,
         enabled = enabled,
+    )
+}
+
+/** The trailing arrow of a row that opens another screen. */
+@Composable
+fun PreferenceChevron() {
+    Icon(
+        imageVector = MaterialSymbols.Rounded.KeyboardArrowRight,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(20.dp),
     )
 }
 

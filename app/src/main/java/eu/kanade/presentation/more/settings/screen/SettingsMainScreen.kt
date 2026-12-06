@@ -3,12 +3,10 @@ package eu.kanade.presentation.more.settings.screen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
@@ -38,7 +36,6 @@ import bakami.icons.materialsymbols.rounded.CollectionsBookmark
 import bakami.icons.materialsymbols.rounded.Download
 import bakami.icons.materialsymbols.rounded.Explore
 import bakami.icons.materialsymbols.rounded.Info
-import bakami.icons.materialsymbols.rounded.KeyboardArrowRight
 import bakami.icons.materialsymbols.rounded.Palette
 import bakami.icons.materialsymbols.rounded.Security
 import bakami.icons.materialsymbols.rounded.Storage
@@ -47,6 +44,7 @@ import bakami.presentation.core.util.isTabletUi
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.screen.about.getVersionName
+import eu.kanade.presentation.more.settings.widget.PreferenceChevron
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import kotlinx.serialization.Serializable
@@ -159,14 +157,7 @@ data object SettingsMainScreen : NavKey {
                                     title = stringResource(item.titleRes),
                                     subtitle = item.formatSubtitle(),
                                     icon = item.icon,
-                                    widget = {
-                                        Icon(
-                                            imageVector = MaterialSymbols.Rounded.KeyboardArrowRight,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(20.dp),
-                                        )
-                                    },
+                                    widget = { PreferenceChevron() },
                                     onPreferenceClick = { navigator.navigate(item.screen, twoPane) },
                                 )
                             }
