@@ -37,8 +37,8 @@ android {
     defaultConfig {
         applicationId = "app.bakami"
 
-        versionCode = 43
-        versionName = "1.3.0"
+        versionCode = 44
+        versionName = "1.4.0"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
