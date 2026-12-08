@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- The old colour themes are back as options next to the Bakami colours, including the one that follows the wallpaper
 
 ## [v1.3.0] - 2026-12-06
 ### Added

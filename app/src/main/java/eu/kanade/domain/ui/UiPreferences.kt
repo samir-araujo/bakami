@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.domain.ui.model.TabletUiMode
 import eu.kanade.domain.ui.model.ThemeMode
 import eu.kanade.domain.ui.model.TimeFormat
@@ -24,6 +25,9 @@ class UiPreferences(
 ) {
 
     val themeMode: Preference<ThemeMode> = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.SYSTEM)
+
+    // New key so choices saved before Bakami had its own palette, such as the Dynamic default, don't replace it
+    val appTheme: Preference<AppTheme> = preferenceStore.getEnum("pref_app_theme_v2", AppTheme.BAKAMI)
 
     val themeDarkAmoled: Preference<Boolean> = preferenceStore.getBoolean("pref_theme_dark_amoled_key", false)
 

@@ -514,6 +514,8 @@
     <string name="pref_app_theme">Tema do aplicativo</string>
     <string name="enhanced_tracking_info">Oferecem recursos aprimorados para fontes específicas. Os itens são automaticamente monitorados quando adicionados em sua biblioteca.</string>
     <string name="enhanced_services">Monitoradores aprimorados</string>
+    <string name="theme_bakami">Bakami</string>
+    <string name="theme_classic">Clássico</string>
     <string name="theme_monet">Dinâmico</string>
     <string name="label_background_activity">Atividade em segundo plano</string>
     <string name="pref_lowest">Mais baixa</string>
