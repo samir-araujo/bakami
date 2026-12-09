@@ -27,6 +27,7 @@ import bakami.core.navigation.WebViewRoute
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.browse.BrowseSourceContent
 import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.ui.browse.source.browse.SourceFilterDialog
 import tachiyomi.core.common.Constants
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
@@ -99,6 +100,17 @@ fun DiscoverContent(
                 }
             },
             onMangaLongClick = {},
+        )
+    }
+
+    val filterSheet by viewModel.filterSheet.collectAsStateWithLifecycle()
+    filterSheet?.let { sheet ->
+        SourceFilterDialog(
+            onDismissRequest = viewModel::closeFilterSheet,
+            filters = sheet.filters,
+            onReset = viewModel::resetFilters,
+            onFilter = viewModel::applyFilters,
+            onUpdate = { viewModel.onFiltersEdited() },
         )
     }
 }

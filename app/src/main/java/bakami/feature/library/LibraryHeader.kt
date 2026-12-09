@@ -58,6 +58,7 @@ val LibraryTopBarHeight = 64.dp
 fun LibraryTopBar(
     showDiscover: Boolean,
     onShowDiscoverChange: (Boolean) -> Unit,
+    canFilter: Boolean,
     hasActiveFilters: Boolean,
     onClickFilter: () -> Unit,
     onClickGlobalUpdate: () -> Unit,
@@ -91,32 +92,34 @@ fun LibraryTopBar(
             )
         }
         Spacer(Modifier.weight(1f))
-        if (!showDiscover) {
-            // Its own row, as in a top app bar, so the overflow menu opens under the button
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AppBarActions(
-                    actions = listOf(
-                        AppBar.Action(
-                            title = stringResource(MR.strings.action_filter),
-                            icon = MaterialSymbols.Rounded.FilterList,
-                            iconTint = if (hasActiveFilters) MaterialTheme.colorScheme.active else null,
-                            onClick = onClickFilter,
-                        ),
-                        AppBar.OverflowAction(
-                            title = stringResource(MR.strings.action_update_library),
-                            onClick = onClickGlobalUpdate,
-                        ),
-                        AppBar.OverflowAction(
-                            title = stringResource(MR.strings.action_update_category),
-                            onClick = onClickRefresh,
-                        ),
-                        AppBar.OverflowAction(
-                            title = stringResource(MR.strings.action_open_random_manga),
-                            onClick = onClickOpenRandomManga,
-                        ),
-                    ),
-                )
-            }
+        val filterAction = AppBar.Action(
+            title = stringResource(MR.strings.action_filter),
+            icon = MaterialSymbols.Rounded.FilterList,
+            iconTint = if (hasActiveFilters) MaterialTheme.colorScheme.active else null,
+            onClick = onClickFilter,
+        )
+        val actions = if (showDiscover) {
+            listOfNotNull(filterAction.takeIf { canFilter })
+        } else {
+            listOf(
+                filterAction,
+                AppBar.OverflowAction(
+                    title = stringResource(MR.strings.action_update_library),
+                    onClick = onClickGlobalUpdate,
+                ),
+                AppBar.OverflowAction(
+                    title = stringResource(MR.strings.action_update_category),
+                    onClick = onClickRefresh,
+                ),
+                AppBar.OverflowAction(
+                    title = stringResource(MR.strings.action_open_random_manga),
+                    onClick = onClickOpenRandomManga,
+                ),
+            )
+        }
+        // Its own row, as in a top app bar, so the overflow menu opens under the button
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppBarActions(actions = actions)
         }
     }
 }

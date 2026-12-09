@@ -79,29 +79,70 @@ class DiscoverViewModel(
         val selectedId = savedChoice.takeIf { it in optionIds }
             ?: lastUsedSource.takeIf { it in optionIds }
             ?: optionIds.firstOrNull()
+        val selectedSource = selectedId?.let { sourceManager.get(it) }
         State(
             options = options,
             selectedId = selectedId,
-            selectedSource = selectedId?.let { sourceManager.get(it) },
+            selectedSource = selectedSource,
+            hasFilters = selectedSource?.getFilterList()?.isNotEmpty() == true,
             isLoading = false,
         )
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), State())
 
-    val mangaPagerFlow: StateFlow<Flow<PagingData<StateFlow<Manga>>>> = state
-        .map { it.selectedId }
-        .distinctUntilChanged()
-        .map { selectedId ->
-            when (selectedId) {
-                null -> emptyFlow()
-                MANGABAKA_OPTION_ID -> mangaBakaPager()
-                else -> sourcePager(selectedId)
-            }
+    /** Filters the user last edited in the sheet, kept between openings as the source's own screen does. */
+    private var editedFilters: SourceFilters? = null
+    private val appliedFilters = MutableStateFlow<SourceFilters?>(null)
+
+    /** The filters the open filter sheet edits in place; null while it is closed. */
+    val filterSheet = MutableStateFlow<SourceFilters?>(null)
+
+    val hasActiveFilters: StateFlow<Boolean> = combine(state, appliedFilters) { state, applied ->
+        applied != null && applied.sourceId == state.selectedId
+    }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), false)
+
+    val mangaPagerFlow: StateFlow<Flow<PagingData<StateFlow<Manga>>>> = combine(
+        state.map { it.selectedId }.distinctUntilChanged(),
+        appliedFilters,
+    ) { selectedId, applied ->
+        when (selectedId) {
+            null -> emptyFlow()
+            MANGABAKA_OPTION_ID -> mangaBakaPager()
+            else -> sourcePager(selectedId, applied?.takeIf { it.sourceId == selectedId }?.filters)
         }
+    }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyFlow())
 
     fun select(id: Long) {
         sourcePreferences.discoverSource.set(id)
+    }
+
+    fun openFilterSheet() {
+        val source = state.value.selectedSource ?: return
+        val filters = editedFilters?.takeIf { it.sourceId == source.id }
+            ?: SourceFilters(source.id, source.getFilterList()).also { editedFilters = it }
+        filterSheet.value = filters
+    }
+
+    /** Re-emits the sheet's filters after the sheet changed one in place, so it redraws. */
+    fun onFiltersEdited() {
+        val edited = editedFilters ?: return
+        filterSheet.value = SourceFilters(edited.sourceId, edited.filters)
+    }
+
+    fun resetFilters() {
+        editedFilters = null
+        openFilterSheet()
+    }
+
+    fun applyFilters() {
+        val edited = editedFilters ?: return
+        appliedFilters.value = SourceFilters(edited.sourceId, edited.filters)
+    }
+
+    fun closeFilterSheet() {
+        filterSheet.value = null
     }
 
     fun getColumns(orientation: Int): GridCells {
@@ -113,9 +154,14 @@ class DiscoverViewModel(
         return if (columns == 0) GridCells.Adaptive(128.dp) else GridCells.Fixed(columns)
     }
 
-    private fun sourcePager(sourceId: Long): Flow<PagingData<StateFlow<Manga>>> {
+    /** The source's popular list, or its search results for [filters] when the user applied some. */
+    private fun sourcePager(sourceId: Long, filters: FilterList?): Flow<PagingData<StateFlow<Manga>>> {
         return Pager(PagingConfig(pageSize = 25)) {
-            getRemoteManga(sourceId, GetRemoteManga.QUERY_POPULAR, FilterList())
+            if (filters == null) {
+                getRemoteManga(sourceId, GetRemoteManga.QUERY_POPULAR, FilterList())
+            } else {
+                getRemoteManga(sourceId, "", filters)
+            }
         }.flow.map { pagingData ->
             pagingData.map { manga ->
                 getManga.subscribe(manga.url, manga.source)
@@ -133,6 +179,9 @@ class DiscoverViewModel(
             .cachedIn(viewModelScope)
     }
 
+    /** Not a data class: each emission must count as a change even for the same, edited-in-place filters. */
+    class SourceFilters(val sourceId: Long, val filters: FilterList)
+
     @Immutable
     data class Option(val id: Long, val name: String)
 
@@ -141,6 +190,7 @@ class DiscoverViewModel(
         val options: List<Option> = emptyList(),
         val selectedId: Long? = null,
         val selectedSource: Source? = null,
+        val hasFilters: Boolean = false,
         val isLoading: Boolean = true,
     ) {
         val isMangaBakaSelected: Boolean get() = selectedId == MANGABAKA_OPTION_ID

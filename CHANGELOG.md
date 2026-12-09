@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- Filter and sort Discover with the same options as the source, such as genre or manga type
 
 ## [v1.4.2] - 2026-12-09
 ### Fixed

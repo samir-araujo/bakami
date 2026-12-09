@@ -43,6 +43,7 @@ import bakami.core.navigation.LocalNavigator
 import bakami.core.navigation.MangaRoute
 import bakami.core.navigation.MigrationConfigRoute
 import bakami.feature.discover.DiscoverContent
+import bakami.feature.discover.DiscoverViewModel
 import bakami.feature.library.ContinueReadingHero
 import bakami.feature.library.ContinueReadingViewModel
 import bakami.feature.library.LibraryFilterChips
@@ -89,6 +90,7 @@ fun LibraryTab() {
     val viewModel = metroViewModel<LibraryViewModel>()
     val settingsViewModel = metroViewModel<LibrarySettingsViewModel>()
     val continueReadingViewModel = metroViewModel<ContinueReadingViewModel>()
+    val discoverViewModel = metroViewModel<DiscoverViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val continueReading by continueReadingViewModel.state.collectAsStateWithLifecycle()
 
@@ -270,14 +272,21 @@ fun LibraryTab() {
                         .height(topBarBottom)
                         .background(Brush.verticalGradient(listOf(background.copy(alpha = 0.7f), Color.Transparent))),
                 )
+                val discoverState by discoverViewModel.state.collectAsStateWithLifecycle()
+                val discoverHasActiveFilters by discoverViewModel.hasActiveFilters.collectAsStateWithLifecycle()
                 LibraryTopBar(
                     showDiscover = showDiscover,
                     onShowDiscoverChange = {
                         if (it) viewModel.search(null)
                         showDiscover = it
                     },
-                    hasActiveFilters = state.hasActiveFilters,
-                    onClickFilter = viewModel::showSettingsDialog,
+                    canFilter = !showDiscover || discoverState.hasFilters,
+                    hasActiveFilters = if (showDiscover) discoverHasActiveFilters else state.hasActiveFilters,
+                    onClickFilter = if (showDiscover) {
+                        discoverViewModel::openFilterSheet
+                    } else {
+                        viewModel::showSettingsDialog
+                    },
                     onClickGlobalUpdate = { scope.launch { val _ = onClickRefresh(null) } },
                     onClickRefresh = { scope.launch { val _ = onClickRefresh(state.activeCategory) } },
                     onClickOpenRandomManga = onClickOpenRandomManga,
