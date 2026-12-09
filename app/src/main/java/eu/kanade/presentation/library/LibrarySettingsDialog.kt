@@ -151,6 +151,20 @@ private fun ColumnScope.FilterPage(
             }
         }
     }
+
+    val genres by viewModel.genresFlow.collectAsState()
+    if (genres.isNotEmpty()) {
+        val includedGenres by viewModel.libraryPreferences.filterGenresIncluded.collectAsState()
+        val excludedGenres by viewModel.libraryPreferences.filterGenresExcluded.collectAsState()
+        HeadingItem(MR.strings.action_filter_genres)
+        genres.forEach { genre ->
+            TriStateItem(
+                label = genre,
+                state = viewModel.genreFilter(genre, includedGenres, excludedGenres),
+                onClick = { viewModel.toggleGenre(genre) },
+            )
+        }
+    }
 }
 
 @Composable

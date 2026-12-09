@@ -100,6 +100,16 @@ class LibraryPreferences(
         TriState.DISABLED,
     )
 
+    val filterGenresIncluded: Preference<Set<String>> = preferenceStore.getStringSet(
+        "pref_filter_library_genres_included",
+        emptySet(),
+    )
+
+    val filterGenresExcluded: Preference<Set<String>> = preferenceStore.getStringSet(
+        "pref_filter_library_genres_excluded",
+        emptySet(),
+    )
+
     fun filterTracking(id: Int): Preference<TriState> = preferenceStore.getEnum(
         "pref_filter_library_tracked_${id}_v2",
         TriState.DISABLED,

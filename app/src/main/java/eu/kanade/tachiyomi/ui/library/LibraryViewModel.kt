@@ -132,7 +132,9 @@ class LibraryViewModel(
             prefs.filterIntervalCustom,
             *trackFilters.values.toTypedArray(),
         )
-            .any { it != TriState.DISABLED }
+            .any { it != TriState.DISABLED } ||
+            prefs.filterGenresIncluded.isNotEmpty() ||
+            prefs.filterGenresExcluded.isNotEmpty()
     }
         .distinctUntilChanged()
 
@@ -267,6 +269,12 @@ class LibraryViewModel(
             }
         }
 
+        val filterFnGenres: (LibraryItem) -> Boolean = { item ->
+            val genres = item.libraryManga.manga.genre.orEmpty()
+            val hasGenre = { wanted: String -> genres.any { it.trim().equals(wanted, ignoreCase = true) } }
+            preferences.filterGenresIncluded.all(hasGenre) && preferences.filterGenresExcluded.none(hasGenre)
+        }
+
         val filterFnTracking: (LibraryItem) -> Boolean = tracking@{ item ->
             if (isNotLoggedInAnyTrack || trackFiltersIsIgnored) return@tracking true
 
@@ -285,6 +293,7 @@ class LibraryViewModel(
                 filterFnBookmarked(it) &&
                 filterFnCompleted(it) &&
                 filterFnIntervalCustom(it) &&
+                filterFnGenres(it) &&
                 filterFnTracking(it)
         }
     }
@@ -402,6 +411,8 @@ class LibraryViewModel(
             libraryPreferences.filterBookmarked.changes(),
             libraryPreferences.filterCompleted.changes(),
             libraryPreferences.filterIntervalCustom.changes(),
+            libraryPreferences.filterGenresIncluded.changes(),
+            libraryPreferences.filterGenresExcluded.changes(),
         ) {
             ItemPreferences(
                 downloadBadge = it[0] as Boolean,
@@ -416,6 +427,8 @@ class LibraryViewModel(
                 filterBookmarked = it[9] as TriState,
                 filterCompleted = it[10] as TriState,
                 filterIntervalCustom = it[11] as TriState,
+                filterGenresIncluded = it[12] as Set<String>,
+                filterGenresExcluded = it[13] as Set<String>,
             )
         }
     }
@@ -787,6 +800,8 @@ class LibraryViewModel(
         val filterBookmarked: TriState,
         val filterCompleted: TriState,
         val filterIntervalCustom: TriState,
+        val filterGenresIncluded: Set<String>,
+        val filterGenresExcluded: Set<String>,
     )
 
     @Immutable

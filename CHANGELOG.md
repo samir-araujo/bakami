@@ -13,6 +13,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ## [Unreleased]
 ### Added
 - Filter and sort Discover with the same options as the source, such as genre or manga type
+- Filter the library by genre, including or excluding each one
 
 ## [v1.4.2] - 2026-12-09
 ### Fixed
