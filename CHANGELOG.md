@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Fixed
+- Resume goes back to a chapter you left halfway, instead of skipping to the next one
 
 ## [v1.4.1] - 2026-12-09
 ### Fixed

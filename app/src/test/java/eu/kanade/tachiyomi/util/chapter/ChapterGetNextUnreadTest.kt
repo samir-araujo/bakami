@@ -24,6 +24,12 @@ class ChapterGetNextUnreadTest {
     }
 
     @Test
+    fun `stays on the chapter read last while it's unfinished`() {
+        val halfRead = chapters.map { if (it.id == 20L) it.copy(read = false, lastPageRead = 5) else it }
+        halfRead.nextUnread(manga, lastRead = halfRead[19]) { it }?.id shouldBe 20L
+    }
+
+    @Test
     fun `keeps reading order when sorted descending`() {
         val descending = Manga.create().copy(chapterFlags = Manga.CHAPTER_SORT_DESC)
         chapters.reversed().nextUnread(descending, lastRead = chapters[19]) { it }?.id shouldBe 21L
@@ -31,7 +37,7 @@ class ChapterGetNextUnreadTest {
 
     @Test
     fun `falls back to the first unread chapter when none comes after the one read last`() {
-        chapters.nextUnread(manga, lastRead = chapters[24]) { it }?.id shouldBe 6L
+        chapters.nextUnread(manga, lastRead = chapters[24].copy(read = true)) { it }?.id shouldBe 6L
         chapters.nextUnread(manga, lastRead = null) { it }?.id shouldBe 6L
     }
 }

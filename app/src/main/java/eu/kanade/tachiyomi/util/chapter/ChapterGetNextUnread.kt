@@ -26,14 +26,19 @@ fun List<ChapterList.Item>.getNextUnread(manga: Manga, downloadedOnly: Boolean, 
 }
 
 /**
- * The first unread chapter past [lastRead], so chapters skipped earlier don't pull the reader back,
- * or the first unread one when none comes after it.
+ * [lastRead] itself while it's unfinished, else the first unread chapter past it, so chapters skipped earlier
+ * don't pull the reader back; the first unread one when none comes after it.
  */
 internal fun <T> List<T>.nextUnread(manga: Manga, lastRead: Chapter?, chapterOf: (T) -> Chapter): T? {
     val readingOrder = if (manga.sortDescending()) asReversed() else this
     val unread = readingOrder.filterNot { chapterOf(it).read }
-    val afterLastRead = lastRead
+    val fromLastRead = lastRead
         ?.takeIf { it.isRecognizedNumber }
-        ?.let { last -> unread.find { chapterOf(it).chapterNumber > last.chapterNumber } }
-    return afterLastRead ?: unread.firstOrNull()
+        ?.let { last ->
+            unread.find {
+                val number = chapterOf(it).chapterNumber
+                number > last.chapterNumber || (!last.read && number == last.chapterNumber)
+            }
+        }
+    return fromLastRead ?: unread.firstOrNull()
 }
