@@ -503,7 +503,7 @@ class LibraryViewModel(
             val readingChapters = lastReadChapter
                 ?.let { chapters.sortedBy(Chapter::chapterNumber).keepScanlator(it.scanlator) }
                 ?: chapters
-            readingChapters.getNextUnread(manga, preferences.downloadedOnly.get(), downloadManager)
+            readingChapters.getNextUnread(manga, preferences.downloadedOnly.get(), downloadManager, lastReadChapter)
         }
     }
 

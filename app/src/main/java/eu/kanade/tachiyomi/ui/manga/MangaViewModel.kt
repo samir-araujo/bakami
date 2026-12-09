@@ -238,7 +238,7 @@ class MangaViewModel(
             source = source,
             sourceName = source.getNameForMangaInfo(sourcePreferences),
             chapters = chapters.toChapterListItems(manga),
-            lastReadScanlator = lastReadScanlator(chapters),
+            lastReadChapter = lastReadChapter(chapters),
         )
     }
 
@@ -293,7 +293,8 @@ class MangaViewModel(
             },
             availableScanlators = availableScanlators,
             excludedScanlators = excludedScanlators,
-            chosenScanlator = chosenScanlator ?: mangaAndChapters.lastReadScanlator,
+            chosenScanlator = chosenScanlator ?: mangaAndChapters.lastReadChapter?.scanlator,
+            lastReadChapter = mangaAndChapters.lastReadChapter,
             trackingCount = trackingCount,
             hasLoggedInTrackers = hasLoggedInTrackers,
             isRefreshingData = isRefreshingData,
@@ -666,11 +667,15 @@ class MangaViewModel(
     }
 
     /**
-     * Returns the next unread chapter of the selected scanlator, or null if everything is read.
+     * Returns the selected scanlator's next unread chapter after the one read last, or null if everything is read.
      */
     fun getNextUnreadChapter(): Chapter? {
         val successState = successState ?: return null
-        return successState.processedChapters.getNextUnread(successState.manga, successState.downloadedOnly)
+        return successState.processedChapters.getNextUnread(
+            successState.manga,
+            successState.downloadedOnly,
+            successState.lastReadChapter,
+        )
     }
 
     private fun getUnreadChapters(): List<Chapter> {
@@ -1104,9 +1109,9 @@ class MangaViewModel(
         }
     }
 
-    private suspend fun lastReadScanlator(chapters: List<Chapter>): String? {
+    private suspend fun lastReadChapter(chapters: List<Chapter>): Chapter? {
         val lastReadChapterId = getHistory.awaitLastRead(mangaId)?.chapterId
-        return chapters.find { it.id == lastReadChapterId }?.scanlator
+        return chapters.find { it.id == lastReadChapterId }
     }
 
     fun selectScanlator(scanlator: String) {
@@ -1118,7 +1123,7 @@ class MangaViewModel(
         val source: Source,
         val sourceName: String,
         val chapters: List<ChapterList.Item>,
-        val lastReadScanlator: String?,
+        val lastReadChapter: Chapter?,
     )
 
     sealed interface State {
@@ -1135,6 +1140,7 @@ class MangaViewModel(
             val availableScanlators: Set<String>,
             val excludedScanlators: Set<String>,
             val chosenScanlator: String? = null,
+            val lastReadChapter: Chapter? = null,
             val trackingCount: Int = 0,
             val hasLoggedInTrackers: Boolean = false,
             val isRefreshingData: Boolean = false,

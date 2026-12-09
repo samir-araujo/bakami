@@ -7,31 +7,33 @@ import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.manga.model.Manga
 
 /**
- * Gets next unread chapter with filters and sorting applied
+ * Gets next unread chapter with filters and sorting applied, after [lastRead] when given
  */
 fun List<Chapter>.getNextUnread(
     manga: Manga,
     downloadedOnly: Boolean,
     downloadManager: DownloadManager,
+    lastRead: Chapter? = null,
 ): Chapter? {
-    return applyFilters(manga, downloadedOnly, downloadManager).let { chapters ->
-        if (manga.sortDescending()) {
-            chapters.findLast { !it.read }
-        } else {
-            chapters.find { !it.read }
-        }
-    }
+    return applyFilters(manga, downloadedOnly, downloadManager).nextUnread(manga, lastRead) { it }
 }
 
 /**
- * Gets next unread chapter with filters and sorting applied
+ * Gets next unread chapter with filters and sorting applied, after [lastRead] when given
  */
-fun List<ChapterList.Item>.getNextUnread(manga: Manga, downloadedOnly: Boolean): Chapter? {
-    return applyFilters(manga, downloadedOnly).let { chapters ->
-        if (manga.sortDescending()) {
-            chapters.findLast { !it.chapter.read }
-        } else {
-            chapters.find { !it.chapter.read }
-        }
-    }?.chapter
+fun List<ChapterList.Item>.getNextUnread(manga: Manga, downloadedOnly: Boolean, lastRead: Chapter? = null): Chapter? {
+    return applyFilters(manga, downloadedOnly).toList().nextUnread(manga, lastRead) { it.chapter }?.chapter
+}
+
+/**
+ * The first unread chapter past [lastRead], so chapters skipped earlier don't pull the reader back,
+ * or the first unread one when none comes after it.
+ */
+internal fun <T> List<T>.nextUnread(manga: Manga, lastRead: Chapter?, chapterOf: (T) -> Chapter): T? {
+    val readingOrder = if (manga.sortDescending()) asReversed() else this
+    val unread = readingOrder.filterNot { chapterOf(it).read }
+    val afterLastRead = lastRead
+        ?.takeIf { it.isRecognizedNumber }
+        ?.let { last -> unread.find { chapterOf(it).chapterNumber > last.chapterNumber } }
+    return afterLastRead ?: unread.firstOrNull()
 }
