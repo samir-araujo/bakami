@@ -24,14 +24,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import bakami.core.designsystem.components.PillChip
@@ -147,9 +155,27 @@ private fun LibraryTopBarTab(
     }
 }
 
+/**
+ * Fades the content out as it scrolls under the floating top bar, which ends at [topBarBottom], so solid buttons
+ * and text don't show through it. Covers are left to scroll under it.
+ */
+@Composable
+fun Modifier.fadeUnderTopBar(topBarBottom: Dp): Modifier {
+    val density = LocalDensity.current
+    val fadeStartPx = with(density) { topBarBottom.toPx() }
+    val fadeRangePx = with(density) { 48.dp.toPx() }
+    var contentAlpha by remember { mutableFloatStateOf(1f) }
+    return onGloballyPositioned {
+        val top = it.positionInRoot().y
+        contentAlpha = (1f - (fadeStartPx - top) / fadeRangePx).coerceIn(0f, 1f)
+    }
+        .graphicsLayer { alpha = contentAlpha }
+}
+
 @Composable
 fun ContinueReadingHero(
     item: ContinueReading,
+    topBarBottom: Dp,
     onClickResume: () -> Unit,
     onClickManga: () -> Unit,
     modifier: Modifier = Modifier,
@@ -182,6 +208,7 @@ fun ContinueReadingHero(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
+                .fadeUnderTopBar(topBarBottom)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

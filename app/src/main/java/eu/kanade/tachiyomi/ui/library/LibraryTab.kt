@@ -49,6 +49,7 @@ import bakami.feature.library.ContinueReadingViewModel
 import bakami.feature.library.LibraryFilterChips
 import bakami.feature.library.LibraryTopBar
 import bakami.feature.library.LibraryTopBarHeight
+import bakami.feature.library.fadeUnderTopBar
 import bakami.icons.materialsymbols.MaterialSymbols
 import bakami.icons.materialsymbols.automirroredrounded.Help
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -234,6 +235,7 @@ fun LibraryTab() {
                                 if (hero != null) {
                                     ContinueReadingHero(
                                         item = hero,
+                                        topBarBottom = topBarBottom,
                                         onClickResume = {
                                             context.startActivity(
                                                 ReaderActivity.newIntent(context, hero.manga.id, hero.chapter.id),
@@ -248,13 +250,17 @@ fun LibraryTab() {
                                     SearchField(
                                         query = state.searchQuery,
                                         onQueryChange = viewModel::search,
-                                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                                        modifier = Modifier
+                                            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                                            .fadeUnderTopBar(topBarBottom),
                                     )
                                     LibraryFilterChips(
                                         libraryPreferences = settingsViewModel.libraryPreferences,
                                         hasActiveFilters = state.hasActiveFilters,
                                         onClickAll = settingsViewModel::clearFilters,
-                                        modifier = Modifier.padding(vertical = 8.dp),
+                                        modifier = Modifier
+                                            .padding(vertical = 8.dp)
+                                            .fadeUnderTopBar(topBarBottom),
                                     )
                                 }
                             }
