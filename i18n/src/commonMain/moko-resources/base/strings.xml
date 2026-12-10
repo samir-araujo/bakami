@@ -39,6 +39,7 @@
     <string name="more_stats_summary">Reading time and chapters read</string>
     <string name="more_data_storage_summary">Backups, restore and storage</string>
     <string name="more_settings_summary">Appearance, reader, tracking and security</string>
+    <string name="more_support_summary">Sponsor the project on GitHub</string>
     <string name="more_about_summary">Version %s · Open source</string>
     <string name="more_help_summary">Guides and answers to common questions</string>
     <string name="label_recent_updates">Updates</string>

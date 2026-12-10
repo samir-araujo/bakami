@@ -15,6 +15,7 @@ import bakami.icons.materialsymbols.rounded.Info
 import bakami.icons.materialsymbols.rounded.QueryStats
 import bakami.icons.materialsymbols.rounded.Settings
 import bakami.icons.materialsymbols.rounded.Storage
+import bakami.icons.materialsymbols.roundedfilled.VolunteerActivism
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.widget.PreferenceChevron
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
@@ -139,6 +140,16 @@ fun MoreScreen(
                     subtitle = stringResource(MR.strings.more_settings_summary),
                     icon = MaterialSymbols.Rounded.Settings,
                     onPreferenceClick = onClickSettings,
+                    widget = { PreferenceChevron() },
+                )
+            }
+            item {
+                TextPreferenceWidget(
+                    modifier = Modifier.bottomDivider(),
+                    title = stringResource(MR.strings.label_support_us),
+                    subtitle = stringResource(MR.strings.more_support_summary),
+                    icon = MaterialSymbols.RoundedFilled.VolunteerActivism,
+                    onPreferenceClick = { uriHandler.openUri(Constants.URL_SPONSOR) },
                     widget = { PreferenceChevron() },
                 )
             }

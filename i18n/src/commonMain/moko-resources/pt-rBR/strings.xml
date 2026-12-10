@@ -23,6 +23,7 @@
     <string name="more_stats_summary">Tempo de leitura e capítulos lidos</string>
     <string name="more_data_storage_summary">Backups, restauração e armazenamento</string>
     <string name="more_settings_summary">Aparência, leitor, monitoramento e segurança</string>
+    <string name="more_support_summary">Patrocine o projeto no GitHub</string>
     <string name="more_about_summary">Versão %s · Código aberto</string>
     <string name="more_help_summary">Guias e respostas para dúvidas comuns</string>
     <string name="label_recent_manga">Histórico</string>

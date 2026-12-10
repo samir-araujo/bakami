@@ -11,6 +11,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- Support Us is back in the More tab, and opens the project's GitHub Sponsors page
+
 ### Fixed
 - The Resume button, search box and filters no longer show through the buttons at the top of the library when scrolling
 
