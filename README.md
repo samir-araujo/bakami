@@ -1,24 +1,45 @@
 <div align="center">
 
 <a href="https://github.com/samir-araujo/bakami">
-    <img src="./.github/assets/logo.png" alt="Bakami logo" title="Bakami logo" width="80"/>
+    <img src="./.github/assets/logo.png" alt="Bakami logo" title="Bakami logo" width="120"/>
 </a>
 
-# Bakami [App](#)
+# Bakami
 
-### Full-featured reader
+### A manga reader built around the covers, synced with MangaBaka
 Discover and read manga, webtoons, comics, and more – easier than ever on your Android device.
 
 [![GitHub downloads](https://img.shields.io/github/downloads/samir-araujo/bakami/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/samir-araujo/bakami/releases)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/samir-araujo/bakami/build.yml?labelColor=27303D)](https://github.com/samir-araujo/bakami/actions/workflows/build.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/samir-araujo/bakami/build.yml?branch=master&label=build&labelColor=27303D)](https://github.com/samir-araujo/bakami/actions/workflows/build.yml)
 [![License: Apache-2.0](https://img.shields.io/github/license/samir-araujo/bakami?labelColor=27303D&color=0877d2)](/LICENSE)
+
+<p>
+    <img src="./.github/assets/screenshots/library.jpg" alt="Library" title="Library" width="200"/>
+    <img src="./.github/assets/screenshots/discover.jpg" alt="Discover" title="Discover" width="200"/>
+    <img src="./.github/assets/screenshots/series.jpg" alt="Series" title="Series" width="200"/>
+    <img src="./.github/assets/screenshots/history.jpg" alt="History" title="History" width="200"/>
+</p>
 
 ## Download
 
 [![Bakami Stable](https://img.shields.io/github/release/samir-araujo/bakami.svg?maxAge=3600&label=Stable&labelColor=06599d&color=043b69)](https://github.com/samir-araujo/bakami/releases)
 
 *Requires Android 8.0 or higher.*
+
+## What's new compared to Mihon
+
+<div align="left">
+
+* **Two-way sync with [MangaBaka](https://mangabaka.org)**: import your MangaBaka list with its status, progress and last read dates, link new entries automatically, and send your reading progress back as you read.
+* **Discover**: a tab in the library with your personal MangaBaka recommendations, or popular series from any source, filtered and sorted with the source's own options.
+* **A new look built around the covers**: the series you're reading opens the library in a large picture with a button to pick up where you left off, covers show as cards with how far you've read, and the series screen, Updates and History all lead with the artwork. New dark theme with rose highlights, a matching light theme and new fonts.
+* **Smart library sort**, like MangaBaka's "Magic" order: what you read last comes first, what you've finished goes last.
+* **Quick filters** above the library (unread, downloaded, started, completed) and **genre filters** that include or exclude each genre.
+* **Scanlator-aware reading**: each chapter counts once however many groups carry it, you pick the group above the chapter list, and the reader keeps to it, switching only when yours doesn't have the next chapter.
+* **High quality reader renderer** (experimental), with better scaling, page transitions, dual page view, HDR and AVIF/JPEG XL support, plus auto scroll.
+
+</div>
 
 ## Features
 
