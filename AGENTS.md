@@ -56,6 +56,21 @@ tablet or another Android version, creating the virtual device if it doesn't exi
 - Never add `Co-authored-by` or any other trailer to a commit, whoever wrote the change, including AI attribution
   lines.
 
+## Releases
+
+"Close the release" ("fechar a release") means all of these, in order:
+
+1. Merge every branch holding work for the release into `master`.
+2. Delete the merged branches, locally and on GitHub.
+3. On `master`, commit `Release vX.Y.Z`: bump `versionCode` and `versionName` in `app/build.gradle.kts`, the
+   version in `.github/ISSUE_TEMPLATE/`, and move `[Unreleased]` in `CHANGELOG.md` into a dated section with its
+   compare link. A minor version when the release adds something, a patch version when it only fixes.
+4. Tag `master` with `vX.Y.Z` and push `master` and the tag.
+5. The Release workflow builds the APKs and creates a draft release with notes from the changelog. Check the notes
+   follow the earlier releases: the changelog section, the link to past release notes and the tip on which APK to
+   download.
+6. Once the release exists on GitHub, publish it to everyone and mark it as the latest.
+
 ## Communication
 
 Never speak for the user to anyone else. Don't write, post or send comments, review replies, chat messages or
