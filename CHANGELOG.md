@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+
+## [v1.6.0] - 2026-12-10
 ### Added
 - Support Us is back in the More tab, and opens the project's GitHub Sponsors page
 
@@ -936,7 +938,8 @@ Same as v0.19.6
 - Branding to Mihon ([@AntsyLich](https://github.com/AntsyLich))
 - Minimum supported Android version to 8 ([@AntsyLich](https://github.com/AntsyLich)) ([`dfb3091`](https://github.com/mihonapp/mihon/commit/dfb3091e380dda3e9bfb64bf5c9a685cf3a03d0e))
 
-[unreleased]: https://github.com/samir-araujo/bakami/compare/v1.5.0...master
+[unreleased]: https://github.com/samir-araujo/bakami/compare/v1.6.0...master
+[v1.6.0]: https://github.com/samir-araujo/bakami/compare/v1.5.0...v1.6.0
 [v1.5.0]: https://github.com/samir-araujo/bakami/compare/v1.4.2...v1.5.0
 [v1.4.2]: https://github.com/samir-araujo/bakami/compare/v1.4.1...v1.4.2
 [v1.4.1]: https://github.com/samir-araujo/bakami/compare/v1.4.0...v1.4.1
