@@ -5,7 +5,6 @@ import androidx.navigation3.runtime.NavKey
 import bakami.feature.mangabaka.MangaBakaImportScreen
 import bakami.feature.migration.config.MigrationConfigScreen
 import bakami.feature.migration.list.MigrationListScreen
-import bakami.feature.support.SupportUsScreen
 import bakami.feature.upcoming.UpcomingScreen
 import eu.kanade.presentation.more.settings.screen.SettingsAdvancedScreen
 import eu.kanade.presentation.more.settings.screen.SettingsAppearanceScreen
@@ -147,9 +146,6 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<StatsRoute> {
         StatsScreen()
-    }
-    entry<SupportUsRoute>(metadata = TwoPaneSettingsScene.fullScreen()) {
-        SupportUsScreen()
     }
 
     entry<AboutRoute> {

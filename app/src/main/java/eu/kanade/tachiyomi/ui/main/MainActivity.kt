@@ -90,7 +90,6 @@ import bakami.core.navigation.NavigatorDisplay
 import bakami.core.navigation.NewUpdateRoute
 import bakami.core.navigation.OnboardingRoute
 import bakami.core.navigation.RestoreBackupRoute
-import bakami.core.navigation.SupportUsRoute
 import bakami.core.navigation.TrackInfoDialogRoute
 import bakami.core.navigation.appEntries
 import bakami.core.navigation.rememberNavigator
@@ -527,7 +526,7 @@ class MainActivity : BaseActivity() {
                             .padding(horizontal = MaterialTheme.padding.medium)
                             .fillMaxWidth(),
                         onClick = {
-                            navigator.push(SupportUsRoute)
+                            uriHandler.openUri(Constants.URL_SPONSOR)
                             dismissSupportMessage()
                         },
                     ) {
@@ -545,41 +544,16 @@ class MainActivity : BaseActivity() {
                             )
                         }
                     }
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+                    OutlinedButton(
                         modifier = Modifier
                             .padding(bottom = MaterialTheme.padding.small)
-                            .padding(horizontal = MaterialTheme.padding.medium),
+                            .padding(horizontal = MaterialTheme.padding.medium)
+                            .fillMaxWidth(),
+                        onClick = dismissSupportMessage,
                     ) {
-                        OutlinedButton(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f),
-                            onClick = { uriHandler.openUri(Constants.URL_DISCORD) },
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-                            ) {
-                                Text(
-                                    text = stringResource(MR.strings.donationCampaign_contactPlatform),
-                                )
-                                Icon(
-                                    imageVector = MaterialSymbols.AutoMirroredRounded.OpenInNew,
-                                    contentDescription = null,
-                                )
-                            }
-                        }
-                        OutlinedButton(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f),
-                            onClick = dismissSupportMessage,
-                        ) {
-                            Text(
-                                text = stringResource(MR.strings.donationCampaign_dismiss),
-                            )
-                        }
+                        Text(
+                            text = stringResource(MR.strings.donationCampaign_dismiss),
+                        )
                     }
                 }
             }

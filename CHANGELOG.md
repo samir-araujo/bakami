@@ -14,6 +14,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Added
 - Support Us is back in the More tab, and opens the project's GitHub Sponsors page
 
+### Changed
+- The message asking for support, shown after six months of use, now talks about Bakami and leads to its GitHub Sponsors page instead of Mihon's
+
 ### Fixed
 - The Resume button, search box and filters no longer show through the buttons at the top of the library when scrolling
 
